@@ -1,0 +1,42 @@
+sequenceDiagram
+    autonumber
+    actor C as Cliente (navegador)
+    participant F as Frontend (Apache XAMPP)
+    participant G as API Gateway :8000
+    participant A as auth :8100
+    participant CL as clients :9004
+    participant O as orders :9002
+    participant I as inventory :9001
+    participant P as payments :9003
+    participant Q as GraphQL :4000
+    participant S as Proveedor simulado (doble de prueba)
+    participant V as Vault :8200
+
+    Note over F,G: Cada acción lleva un X-Correlation-Id nuevo (cid). El gateway lo propaga y lo expone por CORS.
+    C->>F: Confirma pedido (producto, cantidad, dirección, fecha)
+    F->>G: POST /api/v1/pedidos + Bearer + Idempotency-Key + cid
+    G->>A: introspección del token
+    A-->>G: user_id, roles
+    G->>O: POST /orders (X-User-Id, X-User-Roles, secreto de tramo, cid)
+    O->>I: reservar stock (cid)
+    I-->>O: reserva ok
+    O-->>G: 201 pedido (total calculado en servidor, correlation_id guardado)
+    G-->>F: 201 + X-Correlation-Id
+    F-->>C: Comprobante con N.º de pedido y Ref. operación
+    C->>F: Pagar
+    F->>G: POST /api/v1/pagos (cid)
+    G->>P: POST /payments
+    P->>O: leer total del pedido
+    P-->>F: 201 payment_id, estado pendiente
+    S->>V: lee clave_webhook con su propio token
+    S->>G: POST /api/v1/pagos/webhook + X-Firma HMAC
+    G->>P: webhook
+    P->>O: marcar pagado (o anular si fue rechazado)
+    O->>I: confirmar o liberar reserva
+    C->>F: Mis pedidos
+    F->>G: POST /api/v1/graphql misPedidos (cid)
+    G->>Q: consulta con identidad verificada
+    Q->>O: pedidos del usuario
+    Q->>I: nombres de producto
+    Q-->>F: data (y errors si un servicio no responde)
+    F-->>C: Lista, o aviso "Información incompleta"

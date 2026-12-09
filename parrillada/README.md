@@ -1,35 +1,37 @@
-# La Tienda del Fuego · Backend seguro (Evaluación 2)
+# La Tienda del Fuego · Tienda integrada (Evaluación 3)
 
-Backend de la tienda parrillera "La Tienda del Fuego" (Desarrollo Web y Mobile, UNAB).
-Integrantes: Agustín Pacheco y David León. Frontend de referencia: `parrillada_frontend/` (versión Eval 1 rediseñada);
-los datos de prueba salen de ese frontend (`parrillada_frontend/data/productos.json` y su formulario de pedido).
+Tienda parrillera "La Tienda del Fuego" (Desarrollo Web y Mobile, UNAB, Caso N.º 20).
+Integrantes: Agustín Pacheco y David León.
+
+En la Evaluación 1 hicimos el frontend, en la Evaluación 2 el backend seguro y en la Evaluación 3 los integramos:
+el frontend ya no usa datos locales, todo pasa por el API Gateway real (catálogo, cuenta, pedido, pago, Mis pedidos
+y panel del operador), y la integración se valida con recorridos automáticos en escritorio y móvil.
 
 ## Estructura
 
 ```text
 parrillada/
 ├── README.md
-├── parrillada_frontend/   Evaluación 1: frontend (Bootstrap 5 + JavaScript) y datos de prueba
-├── backend/               Evaluación 2: backend seguro
+├── parrillada_frontend/   Frontend (Bootstrap 5 + JavaScript); js/api.js habla con el gateway
+├── backend/
 │   ├── services/          gateway, auth, clients, inventory, orders, payments y graphql
 │   ├── vault/             carga y rotación de secretos (cargar_secretos.py)
-│   ├── datos/             carga de datos de prueba (cargar_datos.py)
-│   ├── tests/             pruebas de seguridad, negocio, demo de flujos y carga
+│   ├── datos/             cargar_datos.py y restaurar.py (estado inicial de las pruebas)
+│   ├── tests/             regresión de la API (Evaluación 2)
+│   ├── tests_e2e/         recorridos E2E con Playwright, proveedor de pagos simulado y ejecutar.ps1
 │   └── iniciar.ps1, detener.ps1, requirements.txt, .env.example
-├── docs/                  informe, diagramas y evidencias
+├── docs/
+│   ├── eval3/             informe, protocolo, matriz de trazabilidad, bitácora y evidencias por ejecución
+│   └── INFORME.md, diagramas/, evidencias/   (Evaluación 2)
 └── mensajeria/            PR semanal de mensajería (STOMP)
 ```
 
-## Entrega: frontend sin integrar
+## Documentos
 
-Entregamos juntos el frontend de la Evaluación 1 y el backend de la Evaluación 2. Según lo acordado para esta
-evaluación, `parrillada_frontend/` va sin integrar y el backend usa sus datos (productos de
-`parrillada_frontend/data/productos.json` y los campos del formulario de pedido). Todos los flujos los demostramos
-contra el backend real por el API Gateway (`backend/tests/demo_flujos.py`).
-
-- Informe de los 10 módulos: [`docs/INFORME.md`](docs/INFORME.md) (también en PDF: `docs/INFORME.pdf`)
-- Diagramas editables (Mermaid `.mmd` + `.svg`): `docs/diagramas/`
-- Evidencias de ejecución: `docs/evidencias/`
+- Evaluación 3: [`docs/eval3/INFORME-EVAL3.md`](docs/eval3/INFORME-EVAL3.md), con
+  [protocolo](docs/eval3/protocolo.md), [matriz de trazabilidad](docs/eval3/matriz-trazabilidad.csv),
+  [bitácora](docs/eval3/bitacora.md) y evidencias en `docs/eval3/evidencias/RUNxx/` (cada una con `indice.md`).
+- Evaluación 2: [`docs/INFORME.md`](docs/INFORME.md) (también en PDF), diagramas en `docs/diagramas/`.
 
 ## Arquitectura
 
@@ -43,6 +45,7 @@ contra el backend real por el API Gateway (`backend/tests/demo_flujos.py`).
 | payments | 9003 | FastAPI + Motor | Inicio de pago y webhook firmado (HMAC) e idempotente | `payments_db` |
 | graphql | 4000 | Node + Apollo | Agregaciones privadas (`misPedidos`, `resumenPedido`, `analitica`) | ninguna |
 | Vault | 8200 | HashiCorp Vault (dev) | Secretos de integración, una política por servicio | — |
+| frontend | 80 | Apache (XAMPP) | Pantallas; llama solo al gateway (CORS) | — |
 
 - Todos los servicios internos escuchan solo en `127.0.0.1` y rechazan con **403** cualquier llamada sin el
   secreto de su tramo (`X-Service-Name` + `X-Service-Secret`). Cada tramo (ej. `gateway -> orders`,
@@ -59,6 +62,7 @@ contra el backend real por el API Gateway (`backend/tests/demo_flujos.py`).
 - Node.js 18 o superior
 - MongoDB local en `localhost:27017`
 - Vault (`vault.exe`) en el PATH
+- XAMPP (Apache) con el repositorio dentro de `htdocs`, para servir el frontend
 
 ## Puesta en marcha
 
@@ -71,6 +75,7 @@ Todo se ejecuta desde la carpeta `parrillada/backend/` en PowerShell (desde `par
    ..\..\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    cd services\graphql; npm install; cd ..\..
+   python -m playwright install chromium
    ```
 
 2. Vault en modo dev, en una ventana aparte que queda abierta (el valor del token lo inventa usted):
@@ -88,23 +93,56 @@ Todo se ejecuta desde la carpeta `parrillada/backend/` en PowerShell (desde `par
    python vault/cargar_secretos.py
    ```
 
-4. Datos de prueba (productos del frontend con stock y un usuario operador):
+4. Datos de prueba. `restaurar.py` deja el estado inicial de las pruebas: borra pedidos, pagos, sesiones y usuarios
+   (conserva los índices) y carga los 7 productos, el operador y dos clientes ficticios
+   (`carlos.silva@correo.test`, `ana.rojas@correo.test`):
 
    ```powershell
    $env:OPERADOR_PASSWORD = "<clave-de-prueba>"
-   python datos/cargar_datos.py
+   $env:PRUEBAS_PASSWORD = "<clave-clientes-de-prueba>"
+   python datos/restaurar.py --confirmar
    ```
+
+   (`python datos/cargar_datos.py` carga productos y operador sin borrar nada.)
 
 5. Iniciar y detener los servicios:
 
    ```powershell
-   .\iniciar.ps1     
+   .\iniciar.ps1
    .\detener.ps1
+   .\detener.ps1 -Solo inventory   # un solo servicio (lo usan las pruebas de falla)
+   .\iniciar.ps1 -Solo inventory
    ```
+
+   Cada servicio escribe su log en `backend/logs/<servicio>.log` con el correlation id de cada solicitud
+   (carpeta fuera del repositorio).
+
+6. Abrir la tienda con Apache de XAMPP encendido:
+   `http://localhost/desarrollo-web-mobile/desarrollo-web-mobile/parrillada/parrillada_frontend/`.
+   El gateway acepta ese origen por CORS (`CORS_ORIGENES` en `.env.example`).
 
    Vault en modo dev guarda en memoria: si se cierra, repetir los pasos 2, 3 y 5.
 
 ## Pruebas
+
+### Ejecución formal de la Evaluación 3
+
+Con todo levantado (Mongo, Vault con secretos, servicios y Apache), desde `parrillada/backend/`:
+
+```powershell
+$env:OPERADOR_PASSWORD = "<clave-de-prueba>"; $env:PRUEBAS_PASSWORD = "<clave-clientes-de-prueba>"
+.\tests_e2e\ejecutar.ps1 -RunId RUN01 -Ejecutor "<nombre>"
+```
+
+Restaura el estado inicial, ejecuta los recorridos P01 a P21 en escritorio (1440×900) y móvil emulado (390×844),
+corre la regresión de la API y escribe `docs/eval3/evidencias/RUN01/` con capturas, solicitudes (credenciales
+enmascaradas), comprobaciones contra MongoDB, trazas por correlation id, `resumen.md` e `indice.md`. No sobrescribe
+una ejecución existente. Consolidado de dos ejecuciones: `python tests_e2e/resumen.py RUN01 RUN02`.
+
+El pago lo confirma `tests_e2e/proveedor_simulado.py`, un doble de prueba del proveedor que firma el webhook con la
+clave que lee de Vault.
+
+### Regresión de la API (Evaluación 2)
 
 Con todo levantado, desde `parrillada/backend/`:
 
@@ -158,4 +196,6 @@ Cualquier otra ruta o verbo responde 404. La documentación interactiva de cada 
 - Vault en modo dev (en memoria). Los secretos se recargan con `backend/vault/cargar_secretos.py`.
 - MongoDB local sin autenticación: la separación es una base por servicio. En producción cada servicio tendría
   su propio usuario de base de datos con permiso solo sobre su base.
-- El proveedor de pagos es un adaptador de prueba: respeta contrato, firma HMAC y estados; las pruebas lo simulan.
+- El proveedor de pagos es un doble de prueba: respeta contrato, firma HMAC y estados; las pruebas lo simulan.
+- La vista móvil de las pruebas es emulación de Chromium, no un teléfono físico.
+- Administrar catálogo y stock (R5) no tiene pantalla: solo API.
