@@ -37,12 +37,13 @@ $env:PYTHONIOENCODING = "utf-8"
 
 function Ejecutar($titulo, [string[]]$argumentos, $archivo) {
     Write-Host "`n=== $titulo ===" -ForegroundColor Yellow
-    # Start-Process escribe la salida de Python tal cual (UTF-8); el > de PowerShell 5 la pasaría a UTF-16.
-    $proceso = Start-Process -FilePath $python -ArgumentList $argumentos -NoNewWindow -Wait -PassThru `
-        -RedirectStandardOutput "$carpeta\$archivo" -RedirectStandardError "$carpeta\$archivo.err"
+    # cmd escribe la salida de Python tal cual (UTF-8); el > de PowerShell 5 la pasaría a UTF-16.
+    # No se usa Start-Process -Wait: espera también a las ventanas de inventory que abren P03, P19 y P20 (INC-02).
+    cmd /c "$python $($argumentos -join ' ') > `"$carpeta\$archivo`" 2> `"$carpeta\$archivo.err`""
+    $codigo = $LASTEXITCODE
     if ((Get-Item "$carpeta\$archivo.err").Length -eq 0) { Remove-Item "$carpeta\$archivo.err" }
     Get-Content "$carpeta\$archivo" -Encoding UTF8 -Tail 15
-    return $proceso.ExitCode
+    return $codigo
 }
 
 # 1. Estado inicial controlado
