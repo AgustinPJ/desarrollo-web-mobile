@@ -939,3 +939,9 @@ h1, h2, h3, h4, .titulo {
 
 .tabla-fuego th { color: var(--texto-suave); font-weight: 600; }
 .tabla-fuego td.numero, .tabla-fuego th.numero { text-align: right; }
+
+/* INC-04: entre 992 y 1199 px, con sesión iniciada, el encabezado no cabía y "Hacer pedido" quedaba cortado */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .zona-cuenta .saludo { display: none; }
+    .navbar .nav-link { padding-left: .45rem; padding-right: .45rem; }
+}
