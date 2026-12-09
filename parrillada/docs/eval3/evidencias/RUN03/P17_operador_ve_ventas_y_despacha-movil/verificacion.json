@@ -1,0 +1,50 @@
+{
+  "prueba": "P17_operador_ve_ventas_y_despacha",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:38:32-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "El panel muestra ventas (analítica GraphQL) con al menos un pedido",
+      "fuente": "pantalla",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    },
+    {
+      "descripcion": "El pedido pasó a en_despacho por el operador",
+      "fuente": "MongoDB",
+      "esperado": [
+        "en_despacho",
+        "operador"
+      ],
+      "observado": [
+        "en_despacho",
+        "operador"
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "El cliente ve el nuevo estado en una consulta autorizada posterior",
+      "fuente": "API (cliente A)",
+      "esperado": "en_despacho",
+      "observado": "en_despacho",
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fin": "2026-12-08T22:38:45-03:00",
+  "correlation_ids": [
+    "0913890f-c9a3-4a55-8e80-e092a25ee74b",
+    "0be97d33-5ee5-4dfd-a1ea-37d08b50937f",
+    "29f790ab-8580-4bca-964f-df031ac16c4a",
+    "321bc977-3d8d-45b9-ba13-4183fde64c60",
+    "54773565-ea8c-4251-8ea1-2bfffb03aacb",
+    "6202d32f-cb96-42d7-820d-f3a85f341846",
+    "7b828b01-d30b-46aa-9be4-a762d14dd9ca",
+    "8180689a-e522-46d9-ac72-6a9d77799d8f",
+    "d720eb57-6dd1-4bd1-a4dc-cd03b36bbc2a"
+  ]
+}

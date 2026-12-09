@@ -1,0 +1,66 @@
+{
+  "prueba": "P19_mis_pedidos_incompleto_con_inventory_caido",
+  "vista": "escritorio",
+  "inicio": "2026-12-08T22:33:01-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "GraphQL entrega los pedidos (orders) junto con errores de inventory",
+      "fuente": "red.json",
+      "esperado": [
+        true,
+        [
+          "SERVICIO_NO_DISPONIBLE"
+        ]
+      ],
+      "observado": [
+        true,
+        [
+          "SERVICIO_NO_DISPONIBLE"
+        ]
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "La interfaz marca la información como incompleta (no la presenta como completa)",
+      "fuente": "pantalla",
+      "esperado": [
+        true,
+        true
+      ],
+      "observado": [
+        true,
+        true
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "Los pedidos se ven con el nombre guardado al comprar",
+      "fuente": "pantalla",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    },
+    {
+      "descripcion": "Con inventory de vuelta, Actualizar quita el aviso de información incompleta",
+      "fuente": "pantalla",
+      "esperado": false,
+      "observado": false,
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "inventory_detenido": "22:33:05",
+  "inventory_iniciado": "22:33:18",
+  "fin": "2026-12-08T22:33:20-03:00",
+  "correlation_ids": [
+    "784e4fe8-d190-46b0-99bb-2047d8c1e67b",
+    "a0b4a4fb-a95f-46a9-aeab-fecbb1a7bb08",
+    "ad8364da-b8cd-4b41-ab2a-6eadb7f08e5f",
+    "b8834ff2-413e-4bb1-be5f-91f9e772a3b4",
+    "c4521764-74d3-43ab-a899-cc24a78d3227",
+    "f36a2764-aa99-4da2-a282-1c489e1ced7c"
+  ]
+}

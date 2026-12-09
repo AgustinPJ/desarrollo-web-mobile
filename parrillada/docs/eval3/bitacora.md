@@ -30,6 +30,7 @@ La columna Commit indica en cuál quedó cada cambio; el hash se obtiene con `gi
 | I7 | 2026-11-29 | `4cf48fc` | todos (móvil) | Al revisar las capturas en 390×844, el menú colapsado quedaba abierto encima del contenido después de ingresar o salir | `cerrarMenuMovil()` al ingresar, salir, abrir el modal y al tocar un enlace del menú | P05 a P21 en vista móvil | Corregido antes de RUN01 | Ejecutar RUN01 |
 | I7 | 2026-11-29 | `22856a9` | todos | No había forma de volver al estado inicial (los datos de prueba se acumulaban) | `datos/restaurar.py --confirmar` borra documentos (conserva índices) y recarga productos, operador y dos clientes ficticios | Precondición de cada RUN | Integrado | — |
 | I8 | 2026-12-08 | `8030a8c` | todos | Al preparar RUN01 en el equipo de Agustín, Apache de XAMPP escucha en el puerto 8080 y el gateway solo aceptaba por CORS `http://localhost` (puerto 80): el navegador habría bloqueado todas las llamadas | Se agregan `localhost:8080` y `127.0.0.1:8080` a `CORS_ORIGENES` (código y `.env.example`); la suite recibe la URL con `FRONTEND_URL`. README actualizado | P01 a P21 en RUN01 y RUN02 | Integrado | Ejecutar RUN01 |
+| I9 | 2026-12-08 | `1414bcf` | todos (1024 px) | Protocolo responsivo: con sesión iniciada el encabezado no cabía en 1024 px (INC-04) | Entre 992 y 1199 px se esconde el saludo y se juntan los enlaces del menú | M06, RUN03 | Corregido | Entrega |
 
 ## Regresión entre incrementos
 

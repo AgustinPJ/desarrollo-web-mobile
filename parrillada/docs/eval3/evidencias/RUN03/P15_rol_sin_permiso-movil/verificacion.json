@@ -1,0 +1,69 @@
+{
+  "prueba": "P15_rol_sin_permiso",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:37:55-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "El operador no puede comprar: 403 y mensaje de permiso",
+      "fuente": "pantalla",
+      "esperado": [
+        "403",
+        true
+      ],
+      "observado": [
+        "403",
+        true
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "No se creó ningún pedido",
+      "fuente": "MongoDB",
+      "esperado": 16,
+      "observado": 16,
+      "cumple": true
+    },
+    {
+      "descripcion": "Un cliente no obtiene la analítica por GraphQL (FORBIDDEN, dato nulo)",
+      "fuente": "API GraphQL",
+      "esperado": [
+        null,
+        "FORBIDDEN"
+      ],
+      "observado": [
+        null,
+        "FORBIDDEN"
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "Un cliente no puede cambiar stock (403) y el stock no cambia",
+      "fuente": "API + MongoDB",
+      "esperado": [
+        403,
+        true
+      ],
+      "observado": [
+        403,
+        true
+      ],
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fin": "2026-12-08T22:38:05-03:00",
+  "correlation_ids": [
+    "06d84119-c694-4545-931e-209e6edf05a2",
+    "123bb0c9-e9ae-42c6-ab9b-7751f26f9eae",
+    "2ef5f3ca-4f32-4a9c-b14f-d1c6a6d2c6ca",
+    "4e1a6ff5-3b22-4945-ae89-e8e535b5d52d",
+    "588fe6a9-c775-4d5d-9e9b-fc9814bae929",
+    "66f8e589-598a-4975-ab3f-411d0f11ddc5",
+    "ad5aab94-14d0-4dca-a5c5-08bc189775c7",
+    "c2f5d9cd-abaf-4661-942e-9a591de723db",
+    "f8824750-9e0f-4c10-b8e7-5abcb0d21b89"
+  ]
+}

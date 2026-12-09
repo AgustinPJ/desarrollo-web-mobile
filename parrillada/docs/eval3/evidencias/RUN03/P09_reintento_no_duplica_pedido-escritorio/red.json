@@ -1,0 +1,299 @@
+[
+  {
+    "hora": "2026-12-08T22:36:00-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 200,
+    "correlation_id": "149e1c44-5954-42e0-bfce-ecd56993917a",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": [
+      {
+        "id": "PACK-01",
+        "nombre": "Pack familiar parrillero",
+        "linea": "Cajas Parrilleras",
+        "formato": "4 personas",
+        "descripcion": "Asado de tira, entraña, longanizas, carbón y sal de mar.",
+        "precio": 34990,
+        "disponible": true
+      },
+      {
+        "id": "PACK-02",
+        "nombre": "Caja quincho",
+        "linea": "Cajas Parrilleras",
+        "formato": "8 personas",
+        "descripcion": "Selección de cortes, longanizas artesanales, choripanes y carbón premium.",
+        "precio": 64990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-01",
+        "nombre": "Asado de tira Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte con hueso y buena infiltración, ideal para cocción lenta a fuego medio.",
+        "precio": 14990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-02",
+        "nombre": "Entraña fina seleccionada",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte jugoso y de cocción rápida, limpio y listo para fuego fuerte.",
+        "precio": 17500,
+        "disponible": true
+      },
+      {
+        "id": "PARR-03",
+        "nombre": "Lomo vetado Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Marmoleo intenso y sabor profundo, para sellar y servir a punto.",
+        "precio": 21990,
+        "disponible": false
+      },
+      {
+        "id": "SMOK-01",
+        "nombre": "Brisket ahumado al vacío",
+        "linea": "Smoked & Ready",
+        "formato": "1,5 kg",
+        "descripcion": "12 horas en leña de roble. Se regenera en 15 minutos.",
+        "precio": 28500,
+        "disponible": true
+      },
+      {
+        "id": "SMOK-02",
+        "nombre": "Costillar BBQ maple",
+        "linea": "Smoked & Ready",
+        "formato": "1,2 kg",
+        "descripcion": "Costillar de cerdo ahumado con glaseado de maple y especias.",
+        "precio": 19990,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "hora": "2026-12-08T22:36:02-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/auth/registro",
+    "estado": 201,
+    "correlation_id": "4633cd4e-9a38-4fcc-9f6d-dd9a91762534",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": {
+      "nombre": "Iván Idempotente",
+      "correo": "p09.e8430faf@correo.test",
+      "direccion": "Av. Pajaritos 3000, Maipú",
+      "password": "***"
+    },
+    "respuesta": {
+      "user_id": "6b18b082dfff098b37057ebb",
+      "correo": "p09.e8430faf@correo.test",
+      "roles": [
+        "cliente"
+      ]
+    }
+  },
+  {
+    "hora": "2026-12-08T22:36:03-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "estado": 200,
+    "correlation_id": "2b40276b-b6bd-436c-9f95-bbaa68ef59c1",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": {
+      "correo": "p09.e8430faf@correo.test",
+      "password": "***"
+    },
+    "respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800
+    }
+  },
+  {
+    "hora": "2026-12-08T22:36:03-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/clientes/me",
+    "estado": 200,
+    "correlation_id": "f83765f9-10a1-4b6d-a553-b71a8735eb31",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": null,
+    "respuesta": {
+      "user_id": "6b18b082dfff098b37057ebb",
+      "nombre": "Iván Idempotente",
+      "correo": "p09.e8430faf@correo.test",
+      "direccion": "Av. Pajaritos 3000, Maipú",
+      "roles": [
+        "cliente"
+      ]
+    }
+  },
+  {
+    "hora": "2026-12-08T22:36:04-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 200,
+    "correlation_id": "c8cb6a2e-7f6f-4fc0-a816-55c97a60c2aa",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": [
+      {
+        "id": "PACK-01",
+        "nombre": "Pack familiar parrillero",
+        "linea": "Cajas Parrilleras",
+        "formato": "4 personas",
+        "descripcion": "Asado de tira, entraña, longanizas, carbón y sal de mar.",
+        "precio": 34990,
+        "disponible": true
+      },
+      {
+        "id": "PACK-02",
+        "nombre": "Caja quincho",
+        "linea": "Cajas Parrilleras",
+        "formato": "8 personas",
+        "descripcion": "Selección de cortes, longanizas artesanales, choripanes y carbón premium.",
+        "precio": 64990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-01",
+        "nombre": "Asado de tira Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte con hueso y buena infiltración, ideal para cocción lenta a fuego medio.",
+        "precio": 14990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-02",
+        "nombre": "Entraña fina seleccionada",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte jugoso y de cocción rápida, limpio y listo para fuego fuerte.",
+        "precio": 17500,
+        "disponible": true
+      },
+      {
+        "id": "PARR-03",
+        "nombre": "Lomo vetado Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Marmoleo intenso y sabor profundo, para sellar y servir a punto.",
+        "precio": 21990,
+        "disponible": false
+      },
+      {
+        "id": "SMOK-01",
+        "nombre": "Brisket ahumado al vacío",
+        "linea": "Smoked & Ready",
+        "formato": "1,5 kg",
+        "descripcion": "12 horas en leña de roble. Se regenera en 15 minutos.",
+        "precio": 28500,
+        "disponible": true
+      },
+      {
+        "id": "SMOK-02",
+        "nombre": "Costillar BBQ maple",
+        "linea": "Smoked & Ready",
+        "formato": "1,2 kg",
+        "descripcion": "Costillar de cerdo ahumado con glaseado de maple y especias.",
+        "precio": 19990,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "hora": "2026-12-08T22:36:06-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "89c571e8-a148-4b37-b11f-8e2f5d365694",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery MisPedidos($limit: Int) {\n  misPedidos(limit: $limit) {\n    total\n    items {\n      id estado total fechaEntrega direccionEntrega creado\n      items { productoId nombre cantidad subtotal producto { nombre formato } }\n    }\n  }\n}",
+      "variables": {
+        "limit": 20
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": {
+          "total": 0,
+          "items": []
+        }
+      }
+    }
+  },
+  {
+    "hora": "2026-12-08T22:36:06-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/pedidos",
+    "estado": "sin respuesta",
+    "error": "net::ERR_CONNECTION_RESET",
+    "correlation_id": "368b1d85-474c-445d-88f4-75776357dc0a",
+    "idempotency_key": "209b4132-a8fd-461e-acba-5427684c2248",
+    "solicitud": {
+      "items": [
+        {
+          "producto_id": "PACK-01",
+          "cantidad": 1
+        }
+      ],
+      "direccion_entrega": "Av. Pajaritos 3000, Maipú",
+      "fecha_entrega": "2026-12-11"
+    }
+  },
+  {
+    "hora": "2026-12-08T22:36:07-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/pedidos",
+    "estado": 201,
+    "correlation_id": "bca22fb5-fbbd-4e97-bc13-4ca35458068b",
+    "idempotency_key": "209b4132-a8fd-461e-acba-5427684c2248",
+    "con_sesion": true,
+    "solicitud": {
+      "items": [
+        {
+          "producto_id": "PACK-01",
+          "cantidad": 1
+        }
+      ],
+      "direccion_entrega": "Av. Pajaritos 3000, Maipú",
+      "fecha_entrega": "2026-12-11"
+    },
+    "respuesta": {
+      "id": "6b18b085dd1a0ea2caec8e45",
+      "user_id": "6b18b082dfff098b37057ebb",
+      "items": [
+        {
+          "producto_id": "PACK-01",
+          "nombre": "Pack familiar parrillero",
+          "cantidad": 1,
+          "precio_unitario": 34990,
+          "subtotal": 34990
+        }
+      ],
+      "total": 34990,
+      "direccion_entrega": "Av. Pajaritos 3000, Maipú",
+      "fecha_entrega": "2026-12-11",
+      "estado": "pendiente",
+      "historial": [
+        {
+          "estado": "pendiente",
+          "fecha": "2026-12-09T01:36:06.118804+00:00",
+          "por": "cliente",
+          "motivo": null,
+          "correlation_id": "368b1d85-474c-445d-88f4-75776357dc0a"
+        }
+      ],
+      "creado": "2026-12-09T01:36:06.118000"
+    }
+  }
+]

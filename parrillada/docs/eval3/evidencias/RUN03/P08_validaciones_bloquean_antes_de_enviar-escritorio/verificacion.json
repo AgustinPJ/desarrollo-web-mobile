@@ -1,0 +1,41 @@
+{
+  "prueba": "P08_validaciones_bloquean_antes_de_enviar",
+  "vista": "escritorio",
+  "inicio": "2026-12-08T22:35:47-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "Cantidad 0, dirección corta y fecha a 90 días quedan marcadas",
+      "fuente": "pantalla",
+      "esperado": [
+        "txtCantidad",
+        "txtDireccion",
+        "txtFecha"
+      ],
+      "observado": [
+        "txtCantidad",
+        "txtDireccion",
+        "txtFecha"
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "No se envió ninguna solicitud de pedido",
+      "fuente": "red.json",
+      "esperado": 0,
+      "observado": 0,
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fin": "2026-12-08T22:35:51-03:00",
+  "correlation_ids": [
+    "00b74d66-5ebd-4be2-a253-0775054d8b1f",
+    "6908084c-006b-4125-a09e-73d491fe8b75",
+    "bacdece1-9d27-4a55-8000-1ecbf7b3dc50",
+    "ccb2b3a9-0d4c-4274-8fd6-62cca1e41bae",
+    "ecbbeb45-8faf-439f-91ca-10dcc9724f1b"
+  ]
+}

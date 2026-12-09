@@ -132,7 +132,7 @@ async def mi_perfil(llamador: str = Depends(verificar_llamador("gateway")), usua
     if doc is None:
         raise HTTPException(status_code=404, detail="Perfil no encontrado")
     perfil = perfil_completo(doc)
-    # Eval 3: el frontend necesita saber el rol para mostrar el panel del operador. Son los roles VERIFICADOS
+    # Evaluación 3: el frontend necesita saber el rol para mostrar el panel del operador. Son los roles VERIFICADOS
     # por el gateway (introspección); mostrarlos no da permisos: cada ruta los vuelve a exigir.
     perfil["roles"] = usuario["roles"]
     return perfil

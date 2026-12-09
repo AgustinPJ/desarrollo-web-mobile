@@ -1,0 +1,38 @@
+{
+  "run_id": "RUN03",
+  "ejecutor": "Agustin Pacheco",
+  "commit": "1414bcf",
+  "inicio": "2026-12-08T22:32:31-03:00",
+  "zona_horaria": "-0300",
+  "sistema": "Windows 10",
+  "python": "3.11.9",
+  "frontend_url": "http://localhost:8080/desarrollo-web-mobile/desarrollo-web-mobile/parrillada/parrillada_frontend/",
+  "gateway_url": "http://127.0.0.1:8000",
+  "vistas": {
+    "escritorio": {
+      "width": 1440,
+      "height": 900
+    },
+    "movil": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "movil_es_emulacion": true,
+  "estado_inicial": {
+    "pedidos": 0,
+    "pagos": 0,
+    "usuarios": 3,
+    "stock": {
+      "PACK-01": 20,
+      "PACK-02": 20,
+      "PARR-01": 20,
+      "PARR-02": 20,
+      "PARR-03": 0,
+      "SMOK-01": 20,
+      "SMOK-02": 20
+    }
+  },
+  "navegador": "Chromium 131.0.6778.33 (Playwright)",
+  "fin": "2026-12-08T22:39:12-03:00"
+}

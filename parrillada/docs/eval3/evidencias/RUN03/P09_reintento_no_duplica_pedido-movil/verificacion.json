@@ -1,0 +1,57 @@
+{
+  "prueba": "P09_reintento_no_duplica_pedido",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:36:09-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "La interfaz avisa que reintentar no duplica",
+      "fuente": "pantalla",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    },
+    {
+      "descripcion": "Los dos envíos usaron la misma Idempotency-Key",
+      "fuente": "red.json",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    },
+    {
+      "descripcion": "Existe UN solo pedido para el usuario",
+      "fuente": "MongoDB orders_db.pedidos",
+      "esperado": 1,
+      "observado": 1,
+      "cumple": true
+    },
+    {
+      "descripcion": "El stock se descontó una sola vez",
+      "fuente": "MongoDB",
+      "esperado": 18,
+      "observado": 18,
+      "cumple": true
+    },
+    {
+      "descripcion": "El comprobante muestra el pedido guardado",
+      "fuente": "pantalla vs MongoDB",
+      "esperado": "6b18b091dd1a0ea2caec8e46",
+      "observado": "6b18b091dd1a0ea2caec8e46",
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fin": "2026-12-08T22:36:19-03:00",
+  "correlation_ids": [
+    "0a6a25f1-0a58-4f58-a37e-b8233a810ae6",
+    "5f01d366-9c37-4cd5-acf9-78743c920010",
+    "ab828394-c6b0-41eb-a945-7d053af14471",
+    "bb50e7a7-2b40-4e4b-9e5c-91ac096f1e11",
+    "c37a59d7-8651-4fc8-aa8c-b88a221f08f5",
+    "c7807aae-76f9-4159-bfcb-b50aa7e75a0c",
+    "e0aa410e-a295-4c15-a384-f5afe6812897",
+    "eaab3f46-7a28-4cc1-b3ab-3d6b3e576b3f"
+  ]
+}

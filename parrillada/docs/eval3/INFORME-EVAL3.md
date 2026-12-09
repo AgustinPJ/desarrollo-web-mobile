@@ -5,8 +5,8 @@
 | Dato | Valor |
 | --- | --- |
 | Línea base | Commit `077a607` (fin de la Evaluación 2) |
-| Versión evaluada | Commit `d1b7148` (el que registran `RUN01` y `RUN02` en `ejecucion-e2e.json`) |
-| Ejecuciones formales | `RUN01` y `RUN02`, carpetas `docs/eval3/evidencias/RUN01/` y `RUN02/` |
+| Versión evaluada | Commit `d1b7148` (el que registran `RUN01` y `RUN02` en `ejecucion-e2e.json`). Versión final `1414bcf`, con la corrección de INC-04 y su regresión `RUN03` |
+| Ejecuciones formales | `RUN01` y `RUN02` (versión evaluada) y `RUN03` (regresión de la versión final), carpetas `docs/eval3/evidencias/RUNxx/`; protocolo responsivo en `MANUAL/` y `MANUAL-RUN03/` |
 | Anexos | [Protocolo](protocolo.md) · [Matriz de trazabilidad](matriz-trazabilidad.csv) · [Bitácora](bitacora.md) · [Diagrama del recorrido](diagramas/recorrido-solicitudes.mmd) |
 
 > Las secciones 1 a 9 y las afirmaciones de la sección 14 se escribieron antes de ejecutar. Los resultados de las
@@ -240,10 +240,13 @@ git log --oneline --grep "Eval3"
 | --- | --- | --- | --- | --- | --- | --- |
 | RUN01 | 2026-12-08 22:00 a 22:07 (-03:00) | `d1b7148` | Agustín Pacheco | PC de Agustín, Windows 11, Chromium 131 (Playwright), 1440×900 y 390×844 emulado | 0 pedidos, 0 pagos, 3 usuarios, stock 20 (PARR-03 en 0) | `evidencias/RUN01/` |
 | RUN02 | 2026-12-08 22:20 a 22:26 (-03:00) | `d1b7148` | Agustín Pacheco | Mismo equipo y configuración | Igual a RUN01 (`restaurar.py`) | `evidencias/RUN02/` |
+| RUN03 | 2026-12-08 22:32 a 22:39 (-03:00) | `1414bcf` | Agustín Pacheco | Mismo equipo y configuración | Igual a RUN01 (`restaurar.py`) | `evidencias/RUN03/` |
 
 Las dos ejecuciones usan el mismo commit y parten del mismo estado inicial; entre una y otra no hubo commits. La
 duración que se indica es la de los recorridos E2E; la regresión de la API se ejecutó a continuación en cada una.
-En RUN01 el script se detuvo después de los recorridos E2E y terminamos sus pasos 4 a 6 a mano (INC-02).
+En RUN01 el script se detuvo después de los recorridos E2E y terminamos sus pasos 4 a 6 a mano (INC-02). RUN03 es
+la regresión completa después de corregir INC-02 (script) e INC-04 (encabezado); se ejecutó una sola vez sobre
+`1414bcf` y sus resultados no se suman a los de RUN01 y RUN02.
 
 La ficha completa de cada ejecución (contexto, navegador, vistas, estado inicial) está en
 `evidencias/RUNxx/ejecucion-e2e.json`, y el índice de evidencias con un ID por prueba y vista
@@ -265,6 +268,7 @@ aprobadas en RUN01 y en RUN02, en las dos vistas.
 | No ejecutadas | 0 |
 | Repeticiones por ejecución (prueba × vista) | 41 en RUN01 y 41 en RUN02 (20 pruebas en escritorio y móvil, P18 solo por API); 39 casos de pytest por ejecución porque P03 y P04 van en un mismo caso |
 | Regresión API (RUN01 / RUN02) | 45 de 45 aprobadas en cada una |
+| RUN03 (versión final `1414bcf`, aparte) | 21 de 21 pruebas distintas aprobadas (39 casos E2E) y 45 de 45 en la regresión de la API ([`evidencias/RUN03/resumen.md`](evidencias/RUN03/resumen.md)) |
 
 **Esperado contra observado.** No hubo pruebas fallidas ni intermitentes, así que no hay diferencias que analizar
 entre lo esperado y lo observado en la aplicación. La única diferencia fue del procedimiento (INC-02, el script de
@@ -284,9 +288,9 @@ Incidencias de RUN01, RUN02 y del protocolo responsivo:
 
 | ID | Evidencia de origen | Descripción | Causa (confirmada o hipótesis) | Corrección y commit | Nueva ejecución |
 | --- | --- | --- | --- | --- | --- |
-| INC-02 | RUN01, salida de `ejecutar.ps1` | Los recorridos E2E terminaron (`01-e2e.txt`: 39 aprobadas en 6 min 36 s), pero el script quedó esperando y no pasó a la regresión de la API | Confirmada: `Start-Process -Wait` de PowerShell 5 espera a todos los procesos hijos, y P03, P19 y P20 vuelven a abrir inventory en una ventana nueva que sigue viva. No afecta a la aplicación ni a los resultados E2E | En RUN01 detuvimos el script y ejecutamos a mano los pasos 4 a 6 con los mismos comandos (gateway con límites normales, `pytest tests`, `resumen.py`). RUN02 se ejecutó completa con esos mismos pasos sin `Start-Process -Wait`. Después corregimos `ejecutar.ps1` (usa `cmd /c`) en un commit posterior a las ejecuciones | La corrección del script todavía no tiene una ejecución completa propia (queda como RUN03 pendiente); no cambia código de la aplicación |
-| INC-03 | MANUAL, `M02-360px.png` y `M02-768px.png` | Al abrir el modal de ingreso desde el menú móvil, la captura muestra el menú aún cerrándose | Hipótesis: la captura se toma durante la animación de cierre; M03 muestra el menú cerrado | Abierta, prioridad baja: repetir M02 a mano | — |
-| INC-04 | MANUAL, `M06-1024px.png` | En 1024 px con sesión iniciada, el encabezado se desborda y el botón "Hacer pedido" queda cortado | Probable: el saludo y el botón Salir no caben junto al menú completo en ese ancho (sin sesión no ocurre, M01) | Abierta, prioridad media: ajustar el punto de quiebre del menú o esconder el saludo entre 992 y 1199 px, y repetir M06 y P17 | — |
+| INC-02 | RUN01, salida de `ejecutar.ps1` | Los recorridos E2E terminaron (`01-e2e.txt`: 39 aprobadas en 6 min 36 s), pero el script quedó esperando y no pasó a la regresión de la API | Confirmada: `Start-Process -Wait` de PowerShell 5 espera a todos los procesos hijos, y P03, P19 y P20 vuelven a abrir inventory en una ventana nueva que sigue viva. No afecta a la aplicación ni a los resultados E2E | En RUN01 detuvimos el script y ejecutamos a mano los pasos 4 a 6 con los mismos comandos (gateway con límites normales, `pytest tests`, `resumen.py`). RUN02 se ejecutó completa con esos mismos pasos sin `Start-Process -Wait`. Después corregimos `ejecutar.ps1` (usa `cmd /c`), commit `c5dd0af` | RUN03 con `ejecutar.ps1` corregido terminó los seis pasos sin intervención: cerrada |
+| INC-03 | MANUAL, `M02-360px.png` y `M02-768px.png` | Al abrir el modal de ingreso desde el menú móvil, la captura muestra el menú aún cerrándose | Hipótesis: la captura se toma durante la animación de cierre; M03 muestra el menú cerrado | Abierta, prioridad baja: repetir M02 a mano con más espera | `MANUAL-RUN03/` dio el mismo resultado, lo que apoya que depende del momento de la captura |
+| INC-04 | MANUAL, `M06-1024px.png` | En 1024 px con sesión iniciada, el encabezado se desborda y el botón "Hacer pedido" queda cortado | Probable: el saludo y el botón Salir no caben junto al menú completo en ese ancho (sin sesión no ocurre, M01) | Entre 992 y 1199 px escondemos el saludo y juntamos los enlaces del menú, commit `1414bcf`. Antes de commitear medimos el ancho del documento con sesión de operador en 992, 1024, 1100, 1199 y 1200 px: sin desplazamiento horizontal | RUN03 (21/21, 45/45) y protocolo responsivo repetido en `MANUAL-RUN03/`: M06 en 1024 px cumple. Cerrada |
 
 No hubo fallos de la aplicación en RUN01 ni en RUN02 (las pruebas E2E usan 1440 px y 390 px, donde INC-04 no
 aparece). Como lo pide la pauta, no inventamos incidencias: la búsqueda
@@ -338,8 +342,9 @@ caída controlada de inventory con su recuperación. Con eso consideramos demost
 requisitos. R5 (administrar catálogo y stock) no se demostró porque no tiene pantalla. El pago vale solo para el
 contrato con nuestro proveedor simulado. No probamos concurrencia desde la interfaz, rendimiento, teléfonos físicos
 ni la caída de otros servicios distintos de inventory, y siguen pendientes TLS y los usuarios de MongoDB por
-servicio que nos pidieron en la Evaluación 2. En el protocolo responsivo quedó abierta INC-04: con sesión iniciada,
-el encabezado se desborda en 1024 px. No afirmamos que el sistema esté libre de errores ni listo para
+servicio que nos pidieron en la Evaluación 2. En el protocolo responsivo encontramos que con sesión iniciada el encabezado
+se desbordaba en 1024 px (INC-04); lo corregimos en `1414bcf` y la regresión RUN03 y el protocolo repetido lo
+confirman, aunque esa versión final tiene una sola ejecución. No afirmamos que el sistema esté libre de errores ni listo para
 producción.
 
 ## 15. Amenazas a la validez y limitaciones
@@ -368,6 +373,8 @@ producción.
 - **Fallas preparadas:** la sesión vencida se provoca en la base y la pérdida de respuesta en el navegador; son
   aproximaciones de las fallas reales.
 - **Sin pruebas de rendimiento:** no medimos tiempos; la única medición de carga es la de la Evaluación 2 (ADR-001).
+  Tampoco alcanzamos a medir el reporte analítico mientras hay pedidos en curso, que el profesor nos pidió en la
+  Evaluación 2; P17 solo comprueba que el reporte muestra las ventas correctas, no su efecto sobre las transacciones.
 - **Pruebas no ejecutadas o bloqueadas:** se mantienen en el plan y se informan aparte.
 
 ## 16. Contribuciones
@@ -404,9 +411,11 @@ Resultados que no cumplen (registrados como incidencias abiertas en la sección 
   cerrándose detrás (franja roja bajo el encabezado). Hipótesis, no confirmada: la captura cae dentro de la animación
   de cierre de Bootstrap (unos 350 ms) y el menú termina de cerrarse; M03 confirma que después de ingresar el menú sí
   queda cerrado. Falta repetirlo a mano con más espera.
-- **M06 en 1024 px (INC-04):** con la sesión del operador iniciada, el encabezado no cabe en 1024 px: el botón
+- **M06 en 1024 px (INC-04, corregida):** con la sesión del operador iniciada, el encabezado no cabe en 1024 px: el botón
   "Hacer pedido" queda cortado en el borde derecho y aparece desplazamiento horizontal. En M01 (sin sesión) no pasa,
-  así que la causa probable es el texto "Hola, Operador" y el botón Salir, que agregan ancho al encabezado.
+  así que la causa probable es el texto "Hola, Operador" y el botón Salir, que agregan ancho al encabezado. Después
+  de la corrección (`1414bcf`) repetimos el protocolo completo en [`evidencias/MANUAL-RUN03/`](evidencias/MANUAL-RUN03/)
+  y M06 en 1024 px cumple; el resto dio igual que la primera vez.
 
 ## 18. Guion de la defensa
 
@@ -416,7 +425,7 @@ Resultados que no cumplen (registrados como incidencias abiertas en la sección 
 | Flujo crítico elegido | Cualquiera de RC1 a RC3 en el navegador, con la "Ref. operación" en pantalla y la misma referencia en `backend/logs/*.log` y en MongoDB |
 | Rechazo o fallo controlado | Detener inventory (`detener.ps1 -Solo inventory`): catálogo con Reintentar, Mis pedidos con "Información incompleta"; levantarlo y recuperar |
 | Reconstruir una conclusión | Desde la matriz de conclusiones a la prueba, a `indice.md` de RUN01 y RUN02 y a la carpeta de evidencia |
-| Corrección con validación | INC-00 (menú móvil) y su comprobación en las capturas móviles de RUN01, e INC-02 (script de ejecución) con RUN02 ya completa sin el problema |
+| Corrección con validación | INC-00 (menú móvil) y su comprobación en las capturas móviles de RUN01, e INC-04 (encabezado en 1024 px): `MANUAL/M06-1024px.png`, commit `1414bcf`, RUN03 y `MANUAL-RUN03/M06-1024px.png` |
 | Aportes de cada integrante | Sección 16 y `git log` |
 
 Si cambiamos algo durante la defensa, lo identificamos como una versión nueva; no altera los resultados entregados.
