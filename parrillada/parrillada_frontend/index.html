@@ -33,13 +33,29 @@
                     <li class="nav-item"><a class="nav-link" href="#estilos">Estilos de parrilla</a></li>
                     <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
                     <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item d-none" data-solo-sesion><a class="nav-link" href="#mis-pedidos">Mis pedidos</a></li>
+                    <li class="nav-item d-none" data-solo-operador><a class="nav-link" href="#panel-operador">Operador</a></li>
+                    <!-- Cuenta en móvil: dentro del menú colapsado -->
+                    <li class="nav-item d-lg-none mt-2 zona-cuenta" id="cuentaMovil"></li>
                     <li class="nav-item d-lg-none mt-2"><a class="btn-fuego w-100" href="#pedidos">Hacer pedido</a></li>
                 </ul>
             </div>
 
-            <a class="btn-fuego d-none d-lg-inline-flex order-lg-3" href="#pedidos">Hacer pedido</a>
+            <!-- Cuenta en escritorio: se arma desde js/app.js según la sesión -->
+            <div class="d-none d-lg-flex align-items-center gap-2 order-lg-3">
+                <div class="zona-cuenta d-flex align-items-center gap-2" id="cuentaEscritorio"></div>
+                <a class="btn-fuego" href="#pedidos">Hacer pedido</a>
+            </div>
         </div>
     </nav>
+
+    <!-- Aviso global: sesión vencida, cierre de sesión o fallo de comunicación -->
+    <div class="aviso-global d-none" id="avisoGlobal" role="alert" aria-live="assertive">
+        <div class="container d-flex align-items-start justify-content-between gap-3">
+            <p class="mb-0" id="avisoGlobalTexto"></p>
+            <button type="button" class="btn-close btn-close-white" id="btnCerrarAviso" aria-label="Cerrar aviso"></button>
+        </div>
+    </div>
 
     <main>
         <!-- HERO / IMAGEN PROMOCIÓN -->
@@ -228,6 +244,12 @@
                     <h2>Solicitar pedido</h2>
                     <p class="text-center mb-4" style="color: #F5DCCF;">Elige un producto del catálogo o desde la lista.</p>
 
+                    <!-- Sin sesión no se puede comprar: el pedido queda asociado a la cuenta del cliente -->
+                    <div class="aviso-sesion" id="avisoSesionPedido">
+                        <p class="mb-2">Para comprar necesitas una cuenta. Tus datos de contacto se toman de ella.</p>
+                        <button type="button" class="btn-fuego" data-abrir-cuenta="ingresar">Ingresar o crear cuenta</button>
+                    </div>
+
                     <form id="formularioPedido" novalidate>
                         <div class="row g-3">
                             <div class="col-12">
@@ -242,15 +264,18 @@
                                 <div class="resumen-producto d-none" id="resumenProducto" aria-live="polite"></div>
                             </div>
 
-                            <div class="col-12 col-md-6">
-                                <label for="txtNombre" class="form-label">Nombre *</label>
-                                <input type="text" id="txtNombre" class="form-control" placeholder="Ej: Carlos Silva" autocomplete="name" required minlength="3">
-                                <div class="invalid-feedback">Escribe tu nombre (mínimo 3 letras).</div>
+                            <div class="col-12 col-md-4">
+                                <label for="txtCantidad" class="form-label">Cantidad *</label>
+                                <input type="number" id="txtCantidad" class="form-control" value="1" min="1" max="20" step="1" inputmode="numeric" required>
+                                <div class="invalid-feedback">Entre 1 y 20 unidades.</div>
                             </div>
-                            <div class="col-12 col-md-6">
-                                <label for="txtCorreo" class="form-label">Correo *</label>
-                                <input type="email" id="txtCorreo" class="form-control" placeholder="carlos@correo.cl" autocomplete="email" required>
-                                <div class="invalid-feedback">Ingresa un correo con formato válido.</div>
+                            <div class="col-12 col-md-8">
+                                <label for="txtNombre" class="form-label">Nombre</label>
+                                <input type="text" id="txtNombre" class="form-control" placeholder="Se completa con tu cuenta" autocomplete="name" readonly>
+                            </div>
+                            <div class="col-12">
+                                <label for="txtCorreo" class="form-label">Correo</label>
+                                <input type="email" id="txtCorreo" class="form-control" placeholder="Se completa con tu cuenta" autocomplete="email" readonly>
                             </div>
                             <div class="col-12 col-md-7">
                                 <label for="txtDireccion" class="form-label">Dirección de despacho *</label>
@@ -260,7 +285,7 @@
                             <div class="col-12 col-md-5">
                                 <label for="txtFecha" class="form-label">Fecha de entrega *</label>
                                 <input type="date" id="txtFecha" class="form-control" required>
-                                <div class="invalid-feedback">Elige una fecha desde mañana.</div>
+                                <div class="invalid-feedback">Elige una fecha entre mañana y los próximos 60 días.</div>
                             </div>
 
                             <div class="col-12 mt-4">
@@ -271,6 +296,41 @@
                 </div>
 
                 <div id="panelConfirmacion" class="comprobante d-none" tabindex="-1" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- MIS PEDIDOS: agregación GraphQL (orders + inventory) a través del API Gateway -->
+        <section id="mis-pedidos" class="seccion d-none" data-solo-sesion>
+            <div class="container" style="max-width: 900px;">
+                <div class="encabezado-seccion">
+                    <span class="etiqueta">Tu cuenta</span>
+                    <h2>Mis <span>pedidos</span></h2>
+                    <p class="texto-suave mb-0">Estado actual de tus compras, leído desde el servidor.</p>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <small class="texto-suave" id="refMisPedidos"></small>
+                    <button type="button" class="btn-contorno" id="btnActualizarPedidos">Actualizar</button>
+                </div>
+                <div class="aviso-incompleto d-none" id="avisoIncompleto" role="status"></div>
+                <div id="detallePedido" class="d-none" aria-live="polite"></div>
+                <div id="listaPedidos" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- PANEL DEL OPERADOR: solo visible con rol operador (el backend vuelve a exigir el rol en cada ruta) -->
+        <section id="panel-operador" class="seccion seccion-alt d-none" data-solo-operador>
+            <div class="container" style="max-width: 900px;">
+                <div class="encabezado-seccion">
+                    <span class="etiqueta">Operador</span>
+                    <h2>Ventas y <span>despachos</span></h2>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <small class="texto-suave" id="refOperador"></small>
+                    <button type="button" class="btn-contorno" id="btnActualizarOperador">Actualizar</button>
+                </div>
+                <div id="resumenVentas" class="mb-4"></div>
+                <h3 class="h5">Pedidos por despachar</h3>
+                <div id="listaDespachos" aria-live="polite"></div>
             </div>
         </section>
     </main>
@@ -287,10 +347,69 @@
                 <a href="#estilos">Estilos</a>
                 <a href="#faq">FAQ</a>
                 <a href="#pedidos">Pedidos</a>
+                <a href="#mis-pedidos">Mis pedidos</a>
             </nav>
             <div class="small">PTEC103 · Desarrollo Web y Móvil</div>
         </div>
     </footer>
+
+    <!-- MODAL DE CUENTA: ingresar o crear cuenta (auth + clients) -->
+    <div class="modal fade" id="modalCuenta" tabindex="-1" aria-labelledby="tituloCuenta" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-fuego">
+                <div class="modal-header border-0">
+                    <h2 class="modal-title h4" id="tituloCuenta">Tu cuenta</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <div class="selector-cuenta mb-3" role="tablist">
+                        <button type="button" class="filtro activo" id="tabIngresar" data-vista="ingresar" role="tab" aria-selected="true">Ingresar</button>
+                        <button type="button" class="filtro" id="tabRegistro" data-vista="registro" role="tab" aria-selected="false">Crear cuenta</button>
+                    </div>
+
+                    <div class="mensaje-cuenta d-none" id="mensajeCuenta" role="alert"></div>
+
+                    <form id="formLogin" novalidate>
+                        <div class="mb-3">
+                            <label for="txtLoginCorreo" class="form-label">Correo</label>
+                            <input type="email" id="txtLoginCorreo" class="form-control" autocomplete="username" required>
+                            <div class="invalid-feedback">Ingresa un correo con formato válido.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txtLoginClave" class="form-label">Contraseña</label>
+                            <input type="password" id="txtLoginClave" class="form-control" autocomplete="current-password" required>
+                            <div class="invalid-feedback">Ingresa tu contraseña.</div>
+                        </div>
+                        <button type="submit" class="btn-fuego w-100" id="btnLogin">Ingresar</button>
+                    </form>
+
+                    <form id="formRegistro" class="d-none" novalidate>
+                        <div class="mb-3">
+                            <label for="txtRegNombre" class="form-label">Nombre</label>
+                            <input type="text" id="txtRegNombre" class="form-control" autocomplete="name" required minlength="3" maxlength="80">
+                            <div class="invalid-feedback">Mínimo 3 letras.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txtRegCorreo" class="form-label">Correo</label>
+                            <input type="email" id="txtRegCorreo" class="form-control" autocomplete="email" required>
+                            <div class="invalid-feedback">Ingresa un correo con formato válido.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txtRegDireccion" class="form-label">Dirección de despacho</label>
+                            <input type="text" id="txtRegDireccion" class="form-control" autocomplete="street-address" required minlength="5" maxlength="120">
+                            <div class="invalid-feedback">Mínimo 5 caracteres.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txtRegClave" class="form-label">Contraseña</label>
+                            <input type="password" id="txtRegClave" class="form-control" autocomplete="new-password" required minlength="8" maxlength="72">
+                            <div class="invalid-feedback">Mínimo 8 caracteres.</div>
+                        </div>
+                        <button type="submit" class="btn-fuego w-100" id="btnRegistro">Crear cuenta e ingresar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/api.js"></script>

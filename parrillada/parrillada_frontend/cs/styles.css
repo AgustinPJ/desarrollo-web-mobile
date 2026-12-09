@@ -748,3 +748,194 @@ h1, h2, h3, h4, .titulo {
     .producto-pie .btn-fuego { padding-left: 0.85rem; padding-right: 0.85rem; }
 }
 
+
+/* ==========================================================
+   Evaluación 3: integración con el backend
+   (cuenta, avisos, mis pedidos y panel del operador)
+   ========================================================== */
+
+.zona-cuenta .saludo {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.zona-cuenta .saludo strong { color: var(--texto); }
+
+.btn-mini {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
+}
+
+/* Aviso global bajo la barra de navegación */
+.aviso-global {
+    position: sticky;
+    top: 64px;
+    z-index: 1019;
+    padding: 0.85rem 0;
+    background-color: #3A0A06;
+    border-bottom: 1px solid rgba(255, 171, 24, 0.45);
+    color: var(--texto);
+    font-weight: 500;
+}
+
+.aviso-global.exito {
+    background-color: #0F2A17;
+    border-bottom-color: rgba(64, 192, 87, 0.55);
+}
+
+.aviso-sesion {
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radio-sm);
+    background-color: rgba(18, 20, 23, 0.45);
+    border: 1px dashed rgba(255, 171, 24, 0.55);
+    color: var(--texto);
+    text-align: center;
+}
+
+.tarjeta-pedido .form-control[readonly] {
+    background-color: #E9E1D8;
+    color: #4A3F37;
+}
+
+/* Referencia de operación (correlation id) para enlazar pantalla, logs y base de datos */
+.referencia {
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.comprobante .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.comprobante.info { border-color: rgba(255, 171, 24, 0.55); }
+.comprobante.info h3 { color: var(--ambar); }
+
+/* Modal de cuenta */
+.modal-fuego {
+    background-color: var(--superficie);
+    color: var(--texto);
+    border: 1px solid rgba(255, 171, 24, 0.25);
+    border-radius: var(--radio);
+}
+
+.modal-fuego .form-label { font-weight: 600; font-size: 0.92rem; }
+
+.modal-fuego .form-control {
+    min-height: 46px;
+    background-color: #FFF9F2;
+    border: 2px solid transparent;
+    color: #1A0F0A;
+}
+
+.modal-fuego .form-control:focus {
+    border-color: var(--ambar);
+    box-shadow: 0 0 0 4px rgba(255, 171, 24, 0.25);
+}
+
+.modal-fuego .invalid-feedback { color: #FFC9C2; }
+
+.selector-cuenta { display: flex; gap: 0.5rem; }
+
+.mensaje-cuenta {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radio-sm);
+    background-color: rgba(245, 27, 25, 0.12);
+    border: 1px solid rgba(245, 27, 25, 0.45);
+    color: #FFC9C2;
+}
+
+.mensaje-cuenta.exito {
+    background-color: rgba(64, 192, 87, 0.12);
+    border-color: rgba(64, 192, 87, 0.45);
+    color: #BFF0CB;
+}
+
+/* Mis pedidos */
+.aviso-incompleto {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radio-sm);
+    background-color: rgba(255, 171, 24, 0.12);
+    border: 1px solid rgba(255, 171, 24, 0.55);
+    color: #FFE2B0;
+}
+
+.pedido-cliente {
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radio);
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+}
+
+.pedido-cliente header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.pedido-cliente h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.pedido-cliente ul {
+    padding-left: 1.1rem;
+    margin-bottom: 0.75rem;
+    color: var(--texto-suave);
+}
+
+.pedido-cliente .total {
+    color: var(--ambar);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.pedido-cliente .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.chip-estado { background-color: var(--superficie-2); color: var(--texto); }
+.chip-estado[data-estado="pendiente"] { background-color: rgba(255, 171, 24, 0.15); color: #FFD17A; }
+.chip-estado[data-estado="pagado"] { background-color: rgba(64, 192, 87, 0.15); color: #7EE29A; }
+.chip-estado[data-estado="en_despacho"] { background-color: rgba(84, 160, 255, 0.15); color: #9CC8FF; }
+.chip-estado[data-estado="entregado"] { background-color: rgba(64, 192, 87, 0.25); color: #BFF0CB; }
+.chip-estado[data-estado="anulado"] { background-color: rgba(245, 27, 25, 0.15); color: #FF8A80; }
+
+/* Tablas del panel del operador: desplazamiento horizontal propio en móvil */
+.tabla-contenedor { overflow-x: auto; margin-bottom: 1rem; }
+
+.tabla-fuego {
+    width: 100%;
+    min-width: 320px;
+    border-collapse: collapse;
+    color: var(--texto);
+    font-size: 0.92rem;
+}
+
+.tabla-fuego th,
+.tabla-fuego td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+}
+
+.tabla-fuego th { color: var(--texto-suave); font-weight: 600; }
+.tabla-fuego td.numero, .tabla-fuego th.numero { text-align: right; }
