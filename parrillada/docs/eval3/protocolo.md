@@ -1,6 +1,6 @@
 # Protocolo de pruebas · Evaluación 3
 
-**Versión del protocolo: 1.0** · Redacción: Agustín Pacheco · Revisión: David León (completar nombre y fecha al revisar) · Se fija antes de RUN01.
+**Versión del protocolo: 1.0** · Redacción: Agustín Pacheco · Revisión: David León 08-12-2026 · Se fija antes de RUN01.
 Cualquier cambio posterior se registra en la sección 7 con su motivo y las pruebas que hay que repetir.
 
 Caso N.º 20 "La Tienda del Fuego". Este protocolo define, antes de ejecutar, qué resultado permite aceptar cada
@@ -190,6 +190,4 @@ desde el frontend.
 
 ## 7. Registro de cambios del protocolo
 
-| Versión | Fecha | Cambio | Motivo | Pruebas a repetir |
-| --- | --- | --- | --- | --- |
-| 1.0 | 2026-11-29 | Versión inicial | — | — |
+| 1.0 | 2026-12-08 | Revisión de las fichas de inventory, orders, GraphQL y analítica (David León). Sin cambios en criterios ni en lo esperado | La revisión se hizo después de RUN01 y RUN02 por tiempo; como no cambia ninguna ficha, no hay pruebas que repetir | — |
