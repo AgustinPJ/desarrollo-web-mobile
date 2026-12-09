@@ -8,14 +8,17 @@ Catálogo público, stock y reservas atómicas. Es la ÚNICA autoridad sobre el 
 - Una reserva por pedido (idempotente): reintentar no descuenta dos veces.
 - Los productos no se borran (se desactivan) para conservar el historial de pedidos.
 """
+import logging
 import os
 import secrets
+import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import List, Optional
 
 import httpx
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field
 from pymongo import ReturnDocument
@@ -57,6 +60,25 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="inventory - La Tienda del Fuego", lifespan=lifespan)
+
+# Traza de cada solicitud con su X-Correlation-Id (consola y backend/logs/inventory.log).
+# Permite seguir una acción del frontend por gateway -> servicio. Sin cuerpos, tokens ni datos personales.
+CARPETA_LOGS = Path(os.getenv("LOG_DIR", Path(__file__).resolve().parents[2] / "logs"))
+CARPETA_LOGS.mkdir(exist_ok=True)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s",
+                    handlers=[logging.StreamHandler(),
+                              logging.FileHandler(CARPETA_LOGS / f"{SERVICIO}.log", encoding="utf-8")])
+log = logging.getLogger(SERVICIO)
+
+
+@app.middleware("http")
+async def registrar_solicitud(request: Request, call_next):
+    inicio = time.time()
+    respuesta = await call_next(request)
+    log.info("cid=%s llamador=%s %s %s -> %s %sms", request.headers.get("x-correlation-id") or "-",
+             request.headers.get("x-service-name") or "-", request.method, request.url.path,
+             respuesta.status_code, int((time.time() - inicio) * 1000))
+    return respuesta
 
 
 def verificar_llamador(*permitidos):

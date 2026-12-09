@@ -5,6 +5,8 @@ const express = require('express');
 const crypto = require('crypto');
 const { ApolloServer, gql, ForbiddenError, ApolloError } = require('apollo-server-express');
 const depthLimit = require('graphql-depth-limit');
+const fs = require('fs');
+const path = require('path');
 
 const VAULT_ADDR = process.env.VAULT_ADDR || 'http://127.0.0.1:8200';
 const VAULT_TOKEN = process.env.VAULT_TOKEN;
@@ -20,6 +22,24 @@ const LIMITE_PAGINA = 20;
 const TIMEOUT_MS = 5000;
 
 let SECRETOS = {};
+
+// Traza de cada solicitud con su X-Correlation-Id (consola y backend/logs/graphql.log), mismo formato que los
+// servicios Python. Sin cuerpos ni tokens.
+const CARPETA_LOGS = process.env.LOG_DIR || path.join(__dirname, '..', '..', 'logs');
+fs.mkdirSync(CARPETA_LOGS, { recursive: true });
+
+function horaLocal() {
+    const d = new Date();
+    const dos = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())} ` +
+        `${dos(d.getHours())}:${dos(d.getMinutes())}:${dos(d.getSeconds())},${String(d.getMilliseconds()).padStart(3, '0')}`;
+}
+
+function registrar(linea) {
+    const texto = `${horaLocal()} INFO graphql ${linea}`;
+    console.log(texto);
+    fs.appendFile(path.join(CARPETA_LOGS, 'graphql.log'), texto + '\n', () => {});
+}
 
 async function leerSecretosVault() {
     if (!VAULT_TOKEN) throw new Error('VAULT_TOKEN no está configurado');
@@ -236,6 +256,12 @@ async function iniciar() {
     SECRETOS = await leerSecretosVault();
     const app = express();
     app.get('/health', (req, res) => res.json({ status: 'ok', service: 'graphql' }));
+    app.use('/graphql', (req, res, next) => {
+        const inicio = Date.now();
+        res.on('finish', () => registrar(`cid=${req.get('X-Correlation-Id') || '-'} llamador=${req.get('X-Service-Name') || '-'} ` +
+            `${req.method} ${req.originalUrl} -> ${res.statusCode} ${Date.now() - inicio}ms`));
+        next();
+    });
     app.use('/graphql', verificarGateway);
 
     const apolloServer = new ApolloServer({

@@ -9,15 +9,18 @@ Crea pedidos y controla su ciclo de vida. Es la ÚNICA autoridad sobre el estado
 - Solo payments puede marcar "pagado"; solo el operador mueve a despacho/entregado.
 - Al anular se libera el stock reservado.
 """
+import logging
 import os
 import secrets
+import time
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import List, Literal, Optional
 
 import httpx
 from bson import ObjectId
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field
 from pymongo import ReturnDocument
@@ -77,6 +80,25 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="orders - La Tienda del Fuego", lifespan=lifespan)
+
+# Traza de cada solicitud con su X-Correlation-Id (consola y backend/logs/orders.log).
+# Permite seguir una acción del frontend por gateway -> servicio. Sin cuerpos, tokens ni datos personales.
+CARPETA_LOGS = Path(os.getenv("LOG_DIR", Path(__file__).resolve().parents[2] / "logs"))
+CARPETA_LOGS.mkdir(exist_ok=True)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s",
+                    handlers=[logging.StreamHandler(),
+                              logging.FileHandler(CARPETA_LOGS / f"{SERVICIO}.log", encoding="utf-8")])
+log = logging.getLogger(SERVICIO)
+
+
+@app.middleware("http")
+async def registrar_solicitud(request: Request, call_next):
+    inicio = time.time()
+    respuesta = await call_next(request)
+    log.info("cid=%s llamador=%s %s %s -> %s %sms", request.headers.get("x-correlation-id") or "-",
+             request.headers.get("x-service-name") or "-", request.method, request.url.path,
+             respuesta.status_code, int((time.time() - inicio) * 1000))
+    return respuesta
 
 
 def verificar_llamador(*permitidos):
@@ -144,7 +166,8 @@ async def cambiar_estado(doc, nuevo: str, actor: str, motivo: Optional[str], cor
     actual = doc["estado"]
     if nuevo not in TRANSICIONES[actual]:
         raise HTTPException(status_code=409, detail=f"Transición no permitida: {actual} -> {nuevo}")
-    evento = {"estado": nuevo, "fecha": datetime.now(timezone.utc).isoformat(), "por": actor, "motivo": motivo}
+    evento = {"estado": nuevo, "fecha": datetime.now(timezone.utc).isoformat(), "por": actor, "motivo": motivo,
+              "correlation_id": correlation_id}
     # La condición "estado: actual" evita que dos cambios simultáneos se pisen.
     actualizado = await db.pedidos.find_one_and_update(
         {"_id": doc["_id"], "estado": actual},
@@ -203,8 +226,11 @@ async def crear_pedido(datos: PedidoIn, llamador: str = Depends(verificar_llamad
         "direccion_entrega": datos.direccion_entrega,
         "fecha_entrega": datos.fecha_entrega.isoformat(),
         "estado": "pendiente",
-        "historial": [{"estado": "pendiente", "fecha": ahora.isoformat(), "por": "cliente", "motivo": None}],
+        "historial": [{"estado": "pendiente", "fecha": ahora.isoformat(), "por": "cliente", "motivo": None,
+                       "correlation_id": x_correlation_id}],
         "creado": ahora,
+        # Referencia de la operación que creó el pedido: une la acción del frontend, los logs y este registro.
+        "correlation_id": x_correlation_id,
     }
     if idempotency_key:
         doc["idempotency_key"] = idempotency_key

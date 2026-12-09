@@ -10,6 +10,9 @@ Qué hace en cada solicitud:
 6. Arma cabeceras NUEVAS hacia el servicio: su secreto de tramo (Vault) + identidad verificada.
    Las cabeceras X-User-* que mande el navegador se descartan (nunca se copian).
 7. Reenvía con timeout y traduce fallos a errores controlados (503/504), sin detalles internos.
+
+CORS (Evaluación 3): el navegador solo puede llamar al gateway desde los orígenes del frontend
+declarados en CORS_ORIGENES. Se expone X-Correlation-Id para que la interfaz muestre la referencia.
 """
 import json
 import logging
@@ -17,9 +20,11 @@ import os
 import time
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
 VAULT_ADDR = os.getenv("VAULT_ADDR", "http://127.0.0.1:8200")
@@ -77,7 +82,18 @@ contador_solicitudes = {}
 TIMEOUT = httpx.Timeout(5.0)
 SECRETOS = {}
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+# Orígenes del frontend: Apache de XAMPP (puerto 80 u 8080) o python -m http.server 5500.
+CORS_ORIGENES = os.getenv(
+    "CORS_ORIGENES",
+    "http://localhost,http://127.0.0.1,http://localhost:8080,http://127.0.0.1:8080,http://localhost:5500,http://127.0.0.1:5500",
+).split(",")
+
+# Log en consola y en backend/logs/gateway.log (evidencia de las ejecuciones; sin tokens ni datos personales).
+CARPETA_LOGS = Path(os.getenv("LOG_DIR", Path(__file__).resolve().parents[2] / "logs"))
+CARPETA_LOGS.mkdir(exist_ok=True)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s",
+                    handlers=[logging.StreamHandler(),
+                              logging.FileHandler(CARPETA_LOGS / "gateway.log", encoding="utf-8")])
 log = logging.getLogger("gateway")
 
 
@@ -104,6 +120,13 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="API Gateway - La Tienda del Fuego", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o.strip() for o in CORS_ORIGENES if o.strip()],
+    allow_methods=["GET", "POST", "PUT", "PATCH"],
+    allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Correlation-Id"],
+    expose_headers=["X-Correlation-Id"],
+)
 
 
 def buscar_ruta(metodo: str, ruta: str):

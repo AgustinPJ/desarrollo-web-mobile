@@ -4,14 +4,17 @@ Registro, login, introspección y logout. Guarda identidades y sesiones en auth_
 Basado en el auth-service que vimos en clases, con persistencia en Mongo, bcrypt y sesiones con expiración.
 """
 import hashlib
+import logging
 import os
 import secrets
+import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import bcrypt
 import httpx
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field
 from pymongo.errors import DuplicateKeyError
@@ -21,7 +24,8 @@ VAULT_ADDR = os.getenv("VAULT_ADDR", "http://127.0.0.1:8200")
 VAULT_TOKEN = os.getenv("VAULT_TOKEN")
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 CLIENTS_URL = os.getenv("CLIENTS_URL", "http://127.0.0.1:9004")
-MINUTOS_SESION = 30
+# Duración de la sesión. Se puede bajar (ej. MINUTOS_SESION=1) para probar a mano una sesión vencida.
+MINUTOS_SESION = int(os.getenv("MINUTOS_SESION", "30"))
 PATRON_CORREO = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 
 SECRETOS = {}
@@ -56,6 +60,25 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Auth Service - La Tienda del Fuego", lifespan=lifespan)
+
+# Traza de cada solicitud con su X-Correlation-Id (consola y backend/logs/auth.log).
+# Permite seguir una acción del frontend por gateway -> servicio. Sin cuerpos, tokens ni datos personales.
+CARPETA_LOGS = Path(os.getenv("LOG_DIR", Path(__file__).resolve().parents[2] / "logs"))
+CARPETA_LOGS.mkdir(exist_ok=True)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s",
+                    handlers=[logging.StreamHandler(),
+                              logging.FileHandler(CARPETA_LOGS / f"{SERVICIO}.log", encoding="utf-8")])
+log = logging.getLogger(SERVICIO)
+
+
+@app.middleware("http")
+async def registrar_solicitud(request: Request, call_next):
+    inicio = time.time()
+    respuesta = await call_next(request)
+    log.info("cid=%s llamador=%s %s %s -> %s %sms", request.headers.get("x-correlation-id") or "-",
+             request.headers.get("x-service-name") or "-", request.method, request.url.path,
+             respuesta.status_code, int((time.time() - inicio) * 1000))
+    return respuesta
 
 
 def verificar_llamador(*permitidos):

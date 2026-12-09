@@ -3,13 +3,16 @@ clients (puerto 9004, red privada).
 Perfiles de clientes: nombre, correo y dirección de entrega (los mismos datos del formulario del frontend).
 Son datos personales RESTRINGIDOS: cada cliente solo ve y edita su propio perfil.
 """
+import logging
 import os
 import secrets
+import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 
 import httpx
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field
 from pymongo.errors import DuplicateKeyError
@@ -50,6 +53,25 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="clients - La Tienda del Fuego", lifespan=lifespan)
+
+# Traza de cada solicitud con su X-Correlation-Id (consola y backend/logs/clients.log).
+# Permite seguir una acción del frontend por gateway -> servicio. Sin cuerpos, tokens ni datos personales.
+CARPETA_LOGS = Path(os.getenv("LOG_DIR", Path(__file__).resolve().parents[2] / "logs"))
+CARPETA_LOGS.mkdir(exist_ok=True)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s",
+                    handlers=[logging.StreamHandler(),
+                              logging.FileHandler(CARPETA_LOGS / f"{SERVICIO}.log", encoding="utf-8")])
+log = logging.getLogger(SERVICIO)
+
+
+@app.middleware("http")
+async def registrar_solicitud(request: Request, call_next):
+    inicio = time.time()
+    respuesta = await call_next(request)
+    log.info("cid=%s llamador=%s %s %s -> %s %sms", request.headers.get("x-correlation-id") or "-",
+             request.headers.get("x-service-name") or "-", request.method, request.url.path,
+             respuesta.status_code, int((time.time() - inicio) * 1000))
+    return respuesta
 
 
 def verificar_llamador(*permitidos):
@@ -109,7 +131,11 @@ async def mi_perfil(llamador: str = Depends(verificar_llamador("gateway")), usua
     doc = await db.clientes.find_one({"user_id": usuario["user_id"]})
     if doc is None:
         raise HTTPException(status_code=404, detail="Perfil no encontrado")
-    return perfil_completo(doc)
+    perfil = perfil_completo(doc)
+    # Eval 3: el frontend necesita saber el rol para mostrar el panel del operador. Son los roles VERIFICADOS
+    # por el gateway (introspección); mostrarlos no da permisos: cada ruta los vuelve a exigir.
+    perfil["roles"] = usuario["roles"]
+    return perfil
 
 
 @app.put("/clientes/me")
