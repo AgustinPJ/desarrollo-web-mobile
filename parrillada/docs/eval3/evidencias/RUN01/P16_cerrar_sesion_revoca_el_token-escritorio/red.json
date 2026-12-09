@@ -1,0 +1,266 @@
+[
+  {
+    "hora": "2026-12-08T22:06:10-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 200,
+    "correlation_id": "4733118b-d5e1-4f4b-afa0-60df466a5009",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": [
+      {
+        "id": "PACK-01",
+        "nombre": "Pack familiar parrillero",
+        "linea": "Cajas Parrilleras",
+        "formato": "4 personas",
+        "descripcion": "Asado de tira, entraña, longanizas, carbón y sal de mar.",
+        "precio": 34990,
+        "disponible": true
+      },
+      {
+        "id": "PACK-02",
+        "nombre": "Caja quincho",
+        "linea": "Cajas Parrilleras",
+        "formato": "8 personas",
+        "descripcion": "Selección de cortes, longanizas artesanales, choripanes y carbón premium.",
+        "precio": 64990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-01",
+        "nombre": "Asado de tira Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte con hueso y buena infiltración, ideal para cocción lenta a fuego medio.",
+        "precio": 14990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-02",
+        "nombre": "Entraña fina seleccionada",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte jugoso y de cocción rápida, limpio y listo para fuego fuerte.",
+        "precio": 17500,
+        "disponible": true
+      },
+      {
+        "id": "PARR-03",
+        "nombre": "Lomo vetado Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Marmoleo intenso y sabor profundo, para sellar y servir a punto.",
+        "precio": 21990,
+        "disponible": false
+      },
+      {
+        "id": "SMOK-01",
+        "nombre": "Brisket ahumado al vacío",
+        "linea": "Smoked & Ready",
+        "formato": "1,5 kg",
+        "descripcion": "12 horas en leña de roble. Se regenera en 15 minutos.",
+        "precio": 28500,
+        "disponible": true
+      },
+      {
+        "id": "SMOK-02",
+        "nombre": "Costillar BBQ maple",
+        "linea": "Smoked & Ready",
+        "formato": "1,2 kg",
+        "descripcion": "Costillar de cerdo ahumado con glaseado de maple y especias.",
+        "precio": 19990,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "hora": "2026-12-08T22:06:11-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "estado": 200,
+    "correlation_id": "929442ba-3a97-4178-b9bb-0508ec276bc5",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": {
+      "correo": "ana.rojas@correo.test",
+      "password": "***"
+    },
+    "respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800
+    }
+  },
+  {
+    "hora": "2026-12-08T22:06:12-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/clientes/me",
+    "estado": 200,
+    "correlation_id": "78748d94-d9eb-429e-a90a-1d99d4269145",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": null,
+    "respuesta": {
+      "user_id": "6b18a830d35c8e4797338936",
+      "nombre": "Ana Rojas",
+      "correo": "ana.rojas@correo.test",
+      "direccion": "Pasaje Los Robles 456, Maipú",
+      "roles": [
+        "cliente"
+      ]
+    }
+  },
+  {
+    "hora": "2026-12-08T22:06:12-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 200,
+    "correlation_id": "ac1ec78e-e03c-4ad5-9b1b-185a20e65fd7",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": [
+      {
+        "id": "PACK-01",
+        "nombre": "Pack familiar parrillero",
+        "linea": "Cajas Parrilleras",
+        "formato": "4 personas",
+        "descripcion": "Asado de tira, entraña, longanizas, carbón y sal de mar.",
+        "precio": 34990,
+        "disponible": true
+      },
+      {
+        "id": "PACK-02",
+        "nombre": "Caja quincho",
+        "linea": "Cajas Parrilleras",
+        "formato": "8 personas",
+        "descripcion": "Selección de cortes, longanizas artesanales, choripanes y carbón premium.",
+        "precio": 64990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-01",
+        "nombre": "Asado de tira Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte con hueso y buena infiltración, ideal para cocción lenta a fuego medio.",
+        "precio": 14990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-02",
+        "nombre": "Entraña fina seleccionada",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte jugoso y de cocción rápida, limpio y listo para fuego fuerte.",
+        "precio": 17500,
+        "disponible": true
+      },
+      {
+        "id": "PARR-03",
+        "nombre": "Lomo vetado Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Marmoleo intenso y sabor profundo, para sellar y servir a punto.",
+        "precio": 21990,
+        "disponible": false
+      },
+      {
+        "id": "SMOK-01",
+        "nombre": "Brisket ahumado al vacío",
+        "linea": "Smoked & Ready",
+        "formato": "1,5 kg",
+        "descripcion": "12 horas en leña de roble. Se regenera en 15 minutos.",
+        "precio": 28500,
+        "disponible": true
+      },
+      {
+        "id": "SMOK-02",
+        "nombre": "Costillar BBQ maple",
+        "linea": "Smoked & Ready",
+        "formato": "1,2 kg",
+        "descripcion": "Costillar de cerdo ahumado con glaseado de maple y especias.",
+        "precio": 19990,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "hora": "2026-12-08T22:06:14-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/auth/logout",
+    "estado": 200,
+    "correlation_id": "f79b21ca-42f0-4d36-a7d2-0f98c22551c2",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": null,
+    "respuesta": {
+      "mensaje": "Sesión finalizada"
+    }
+  },
+  {
+    "hora": "2026-12-08T22:06:14-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "395a853d-b7f2-45aa-8166-0e290200ef9d",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery MisPedidos($limit: Int) {\n  misPedidos(limit: $limit) {\n    total\n    items {\n      id estado total fechaEntrega direccionEntrega creado\n      items { productoId nombre cantidad subtotal producto { nombre formato } }\n    }\n  }\n}",
+      "variables": {
+        "limit": 20
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": {
+          "total": 2,
+          "items": [
+            {
+              "id": "6b18a92ddd1a0ea2caec8ddb",
+              "estado": "anulado",
+              "total": 28500,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Pasaje Los Robles 456, Maipú",
+              "creado": "2026-12-09T01:04:45.889000",
+              "items": [
+                {
+                  "productoId": "SMOK-01",
+                  "nombre": "Brisket ahumado al vacío",
+                  "cantidad": 1,
+                  "subtotal": 28500,
+                  "producto": {
+                    "nombre": "Brisket ahumado al vacío",
+                    "formato": "1,5 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a921dd1a0ea2caec8dda",
+              "estado": "anulado",
+              "total": 28500,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Pasaje Los Robles 456, Maipú",
+              "creado": "2026-12-09T01:04:34.025000",
+              "items": [
+                {
+                  "productoId": "SMOK-01",
+                  "nombre": "Brisket ahumado al vacío",
+                  "cantidad": 1,
+                  "subtotal": 28500,
+                  "producto": {
+                    "nombre": "Brisket ahumado al vacío",
+                    "formato": "1,5 kg"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+]

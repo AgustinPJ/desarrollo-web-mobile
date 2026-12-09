@@ -1,0 +1,93 @@
+{
+  "prueba": "P06_pago_aprobado_por_proveedor",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:22:58-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "Pago pendiente con monto leído desde orders (14.990)",
+      "fuente": "MongoDB payments_db.pagos",
+      "esperado": {
+        "estado": "pendiente",
+        "monto": 14990,
+        "order_id": "6b18ad77dd1a0ea2caec8e0a"
+      },
+      "observado": {
+        "estado": "pendiente",
+        "monto": 14990,
+        "order_id": "6b18ad77dd1a0ea2caec8e0a"
+      },
+      "cumple": true
+    },
+    {
+      "descripcion": "Webhook procesado",
+      "fuente": "API",
+      "esperado": [
+        200,
+        "procesado"
+      ],
+      "observado": [
+        200,
+        "procesado"
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "Pedido pagado por payments y pago aprobado en BD",
+      "fuente": "MongoDB orders_db y payments_db",
+      "esperado": {
+        "pedido": "pagado",
+        "por": "payments",
+        "pago": "aprobado"
+      },
+      "observado": {
+        "pedido": "pagado",
+        "por": "payments",
+        "pago": "aprobado"
+      },
+      "cumple": true
+    },
+    {
+      "descripcion": "El mismo evento reenviado se marca duplicado y no cambia nada",
+      "fuente": "API + MongoDB",
+      "esperado": [
+        200,
+        "duplicado",
+        2
+      ],
+      "observado": [
+        200,
+        "duplicado",
+        2
+      ],
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "webhook": {
+    "estado_http": 200,
+    "respuesta": {
+      "resultado": "procesado",
+      "estado": "aprobado",
+      "pedido_notificado": true
+    },
+    "event_id": "evt-10a95fd61363"
+  },
+  "fin": "2026-12-08T22:23:08-03:00",
+  "correlation_ids": [
+    "0d580919-7bd5-47f7-8d27-51b27483c838",
+    "220e095a-c384-4c35-9270-527ea3759dcc",
+    "269a4871-fde9-4a80-a54a-869b53205ec6",
+    "29e9b7d2-2e8a-4be1-ab17-f0d36bc41243",
+    "62955c0e-9671-45d6-9ea2-fd081b4e2a67",
+    "677b8241-0288-4769-83b5-825df4546115",
+    "7f7bb725-be57-46c6-a74f-416f39451a70",
+    "8a52ad0c-215c-483f-bb58-02062b79b3f1",
+    "8eb74d79-e843-4e28-aa65-845b9454c462",
+    "99d45877-ec46-4249-977d-b686a21bf099",
+    "d2fd5fcc-50fd-4da1-ac45-0f487386bef2",
+    "proveedor-00600338f74e"
+  ]
+}

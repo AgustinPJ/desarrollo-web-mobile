@@ -1,0 +1,59 @@
+{
+  "prueba": "P20_pedido_con_inventory_caido_no_se_guarda",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:21:49-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "La interfaz informa servicio no disponible (503) y conserva los datos",
+      "fuente": "pantalla",
+      "esperado": [
+        "503",
+        "1"
+      ],
+      "observado": [
+        "503",
+        "1"
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "No se guardó ningún pedido",
+      "fuente": "MongoDB",
+      "esperado": 0,
+      "observado": 0,
+      "cumple": true
+    },
+    {
+      "descripcion": "Con inventory de vuelta, el mismo formulario crea UN pedido",
+      "fuente": "MongoDB",
+      "esperado": [
+        1,
+        "pendiente"
+      ],
+      "observado": [
+        1,
+        "pendiente"
+      ],
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "inventory_detenido": "22:21:56",
+  "inventory_iniciado": "22:22:07",
+  "fin": "2026-12-08T22:22:09-03:00",
+  "correlation_ids": [
+    "143c16df-8d36-4ef0-9066-cfb17a3101ea",
+    "32a3c8d2-3b6e-4225-b404-56c94a153dd6",
+    "51490788-0dbe-4ac1-87d2-3ba0a6326222",
+    "60ce8c34-e6e0-4244-ac4b-abfa92e38581",
+    "66069438-cd42-4ff3-b653-40dccfa9afaa",
+    "a7f8cd7d-f1d2-4d7e-bfbb-908b24aaffa2",
+    "b5aba8ff-b671-4e54-95f9-4d820660225c",
+    "ca8d646d-5f90-420c-8d89-1fa7c56eb1a0",
+    "cb1723f2-a35c-4c0f-98be-de1f449c58a4",
+    "f7c29c6c-8f99-41e2-9535-70baba99dfe0"
+  ]
+}

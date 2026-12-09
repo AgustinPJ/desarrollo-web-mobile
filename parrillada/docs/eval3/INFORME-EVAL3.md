@@ -5,12 +5,12 @@
 | Dato | Valor |
 | --- | --- |
 | Línea base | Commit `077a607` (fin de la Evaluación 2) |
-| Versión evaluada | Commit `__________` (el que registran `RUN01` y `RUN02` en `ejecucion-e2e.json`) |
+| Versión evaluada | Commit `d1b7148` (el que registran `RUN01` y `RUN02` en `ejecucion-e2e.json`) |
 | Ejecuciones formales | `RUN01` y `RUN02`, carpetas `docs/eval3/evidencias/RUN01/` y `RUN02/` |
 | Anexos | [Protocolo](protocolo.md) · [Matriz de trazabilidad](matriz-trazabilidad.csv) · [Bitácora](bitacora.md) · [Diagrama del recorrido](diagramas/recorrido-solicitudes.mmd) |
 
-> Las secciones 10 a 14 se completan **después** de RUN01 y RUN02 con la salida de `tests_e2e/resumen.py`. Lo que
-> aparece ahí antes de ejecutar es la estructura y las afirmaciones que vamos a contrastar, no resultados.
+> Las secciones 1 a 9 y las afirmaciones de la sección 14 se escribieron antes de ejecutar. Los resultados de las
+> secciones 10 a 14 salen de RUN01 y RUN02 (`tests_e2e/resumen.py`), ejecutadas el 2026-12-08 sobre `d1b7148`.
 
 ## Contenido
 
@@ -133,13 +133,13 @@ sección 15).
 
 | Elemento | Versión o valor |
 | --- | --- |
-| Sistema | Windows 11 (registrado en `ejecucion-e2e.json`, campo `sistema`) |
-| Python | 3.11, entorno `.venv` en la raíz del repositorio (versión exacta en `ejecucion-e2e.json`) |
+| Sistema | Windows 11 Home (Python lo informa como "Windows 10" en `ejecucion-e2e.json`, campo `sistema`) |
+| Python | 3.11.9, entorno `.venv` en la raíz del repositorio (versión exacta en `ejecucion-e2e.json`) |
 | Dependencias Python | `backend/requirements.txt`: fastapi 0.141.1, uvicorn 0.53.0, motor 3.7.1, httpx 0.28.1, bcrypt 4.3.0, pytest 8.3.5, playwright 1.49.1 |
 | Node | 18 o superior; `apollo-server-express` 3.13.0, `graphql` 15.10.1, `graphql-depth-limit` 1.1.0 |
 | MongoDB | 8.3.8, servicio de Windows en `localhost:27017` |
 | Vault | 2.2.1 en modo dev en `127.0.0.1:8200` |
-| Servidor del frontend | Apache de XAMPP `__________` (versión), URL `http://localhost/desarrollo-web-mobile/desarrollo-web-mobile/parrillada/parrillada_frontend/` |
+| Servidor del frontend | Apache 2.4.58 (Win64) de XAMPP. URL `http://localhost/desarrollo-web-mobile/desarrollo-web-mobile/parrillada/parrillada_frontend/`; en el equipo de las ejecuciones Apache escucha en el 8080, así que la URL usada fue `http://localhost:8080/...` (registrada en `ejecucion-e2e.json`, campo `frontend_url`) |
 | Navegador de prueba | Chromium de Playwright (versión exacta en `ejecucion-e2e.json`, campo `navegador`) |
 | Configuración | `backend/.env.example` lista todas las variables sin valores reales |
 | Datos ficticios | 7 productos del frontend; operador `operador@tiendadelfuego.cl`; clientes `carlos.silva@correo.test` y `ana.rojas@correo.test`; usuarios nuevos `@correo.test` creados por las pruebas |
@@ -238,8 +238,12 @@ git log --oneline --grep "Eval3"
 
 | Ejecución | Fecha y hora | Commit | Ejecutor | Equipo | Estado inicial | Carpeta |
 | --- | --- | --- | --- | --- | --- | --- |
-| RUN01 | | | | | `00-restauracion.txt` | `evidencias/RUN01/` |
-| RUN02 | | | | | `00-restauracion.txt` | `evidencias/RUN02/` |
+| RUN01 | 2026-12-08 22:00 a 22:07 (-03:00) | `d1b7148` | Agustín Pacheco | PC de Agustín, Windows 11, Chromium 131 (Playwright), 1440×900 y 390×844 emulado | 0 pedidos, 0 pagos, 3 usuarios, stock 20 (PARR-03 en 0) | `evidencias/RUN01/` |
+| RUN02 | 2026-12-08 22:20 a 22:26 (-03:00) | `d1b7148` | Agustín Pacheco | Mismo equipo y configuración | Igual a RUN01 (`restaurar.py`) | `evidencias/RUN02/` |
+
+Las dos ejecuciones usan el mismo commit y parten del mismo estado inicial; entre una y otra no hubo commits. La
+duración que se indica es la de los recorridos E2E; la regresión de la API se ejecutó a continuación en cada una.
+En RUN01 el script se detuvo después de los recorridos E2E y terminamos sus pasos 4 a 6 a mano (INC-02).
 
 La ficha completa de cada ejecución (contexto, navegador, vistas, estado inicial) está en
 `evidencias/RUNxx/ejecucion-e2e.json`, y el índice de evidencias con un ID por prueba y vista
@@ -247,21 +251,25 @@ La ficha completa de cada ejecución (contexto, navegador, vistas, estado inicia
 
 ## 11. Resultados
 
-_Pegar aquí la tabla "Pruebas distintas" y los conteos de `python tests_e2e/resumen.py RUN01 RUN02`._
+Salida completa de `python tests_e2e/resumen.py RUN01 RUN02` en
+[`evidencias/resumen-RUN01-RUN02.md`](evidencias/resumen-RUN01-RUN02.md). Las 21 pruebas distintas quedaron
+aprobadas en RUN01 y en RUN02, en las dos vistas.
 
 | Conteo | Valor |
 | --- | --- |
 | Pruebas distintas planificadas | 21 (P01 a P21) |
-| Aprobadas | |
-| Fallidas | |
-| Intermitentes | |
-| Bloqueadas | |
-| No ejecutadas | |
-| Repeticiones por ejecución (prueba × vista) | |
-| Regresión API (RUN01 / RUN02) | |
+| Aprobadas | 21 |
+| Fallidas | 0 |
+| Intermitentes | 0 |
+| Bloqueadas | 0 |
+| No ejecutadas | 0 |
+| Repeticiones por ejecución (prueba × vista) | 41 en RUN01 y 41 en RUN02 (20 pruebas en escritorio y móvil, P18 solo por API); 39 casos de pytest por ejecución porque P03 y P04 van en un mismo caso |
+| Regresión API (RUN01 / RUN02) | 45 de 45 aprobadas en cada una |
 
-**Esperado contra observado.** Para cada prueba fallida o intermitente: qué se esperaba, qué se observó, si afecta
-al flujo completo o solo a una condición específica, y su incidencia en la sección 12.
+**Esperado contra observado.** No hubo pruebas fallidas ni intermitentes, así que no hay diferencias que analizar
+entre lo esperado y lo observado en la aplicación. La única diferencia fue del procedimiento (INC-02, el script de
+ejecución), y no cambió ningún resultado. Que todo apruebe no significa que no haya errores: significa que, con estos
+datos y en este equipo, los criterios del protocolo se cumplieron dos veces. Lo que no cubrimos está en la sección 15.
 
 ## 12. Incidencias y correcciones
 
@@ -272,24 +280,32 @@ Incidencias encontradas durante la integración, antes de RUN01 (detalle en la b
 | INC-00 | Revisión de capturas móviles durante el desarrollo de la suite | En 390×844 el menú colapsado quedaba abierto encima del contenido después de ingresar o salir | Confirmada: nada cerraba el `collapse` de Bootstrap al cambiar de estado | `cerrarMenuMovil()` al ingresar, salir, abrir el modal y tocar un enlace del menú (incremento I7) | P05 a P21 en vista móvil, RUN01 |
 | INC-01 | Integración F03 | En Chile después de las 21:00 la fecha mínima de entrega saltaba un día | Confirmada: `toISOString()` usa la fecha UTC | Fechas mínima y máxima con la fecha local (I3) | P08 |
 
-Incidencias de RUN01 y RUN02:
+Incidencias de RUN01, RUN02 y del protocolo responsivo:
 
 | ID | Evidencia de origen | Descripción | Causa (confirmada o hipótesis) | Corrección y commit | Nueva ejecución |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| INC-02 | RUN01, salida de `ejecutar.ps1` | Los recorridos E2E terminaron (`01-e2e.txt`: 39 aprobadas en 6 min 36 s), pero el script quedó esperando y no pasó a la regresión de la API | Confirmada: `Start-Process -Wait` de PowerShell 5 espera a todos los procesos hijos, y P03, P19 y P20 vuelven a abrir inventory en una ventana nueva que sigue viva. No afecta a la aplicación ni a los resultados E2E | En RUN01 detuvimos el script y ejecutamos a mano los pasos 4 a 6 con los mismos comandos (gateway con límites normales, `pytest tests`, `resumen.py`). RUN02 se ejecutó completa con esos mismos pasos sin `Start-Process -Wait`. Después corregimos `ejecutar.ps1` (usa `cmd /c`) en un commit posterior a las ejecuciones | La corrección del script todavía no tiene una ejecución completa propia (queda como RUN03 pendiente); no cambia código de la aplicación |
+| INC-03 | MANUAL, `M02-360px.png` y `M02-768px.png` | Al abrir el modal de ingreso desde el menú móvil, la captura muestra el menú aún cerrándose | Hipótesis: la captura se toma durante la animación de cierre; M03 muestra el menú cerrado | Abierta, prioridad baja: repetir M02 a mano | — |
+| INC-04 | MANUAL, `M06-1024px.png` | En 1024 px con sesión iniciada, el encabezado se desborda y el botón "Hacer pedido" queda cortado | Probable: el saludo y el botón Salir no caben junto al menú completo en ese ancho (sin sesión no ocurre, M01) | Abierta, prioridad media: ajustar el punto de quiebre del menú o esconder el saludo entre 992 y 1199 px, y repetir M06 y P17 | — |
+
+No hubo fallos de la aplicación en RUN01 ni en RUN02 (las pruebas E2E usan 1440 px y 390 px, donde INC-04 no
+aparece). Como lo pide la pauta, no inventamos incidencias: la búsqueda
+se apoya en los escenarios de rechazo (P07, P08, P12, P14, P15, P16, P18), de fallo controlado con recuperación
+(P03, P04, P19, P20), en la prevención de duplicados (P09) y en la regresión completa de la API de la Evaluación 2
+(45 pruebas, incluido el límite 429), repetidos en dos ejecuciones.
 
 Si corregimos código después de RUN01, la ejecución siguiente lleva un ID nuevo y RUN01 se conserva tal cual.
 
 ## 13. Indicadores
 
-_Completar con la salida de `resumen.py`. Fórmulas de la pauta; si un denominador es 0 se informa "no calculable"._
+Valores de `resumen.py RUN01 RUN02` (versión `d1b7148`). Fórmulas de la pauta.
 
 | Indicador | Definición | Valor |
 | --- | --- | --- |
-| Cobertura del diseño | Requisitos con criterios y pruebas / requisitos en alcance (9) | |
-| Ejecución del plan | Pruebas distintas aprobadas o fallidas / planificadas (21). Bloqueadas y no ejecutadas aparte | |
-| Aprobación observada | Pruebas distintas aprobadas / ejecutadas | |
-| Logro demostrado | Requisitos con todas sus pruebas aprobadas en ambas ejecuciones / requisitos en alcance (9) | |
+| Cobertura del diseño | Requisitos con criterios y pruebas / requisitos en alcance (9) | 8 / 9 = 88,9 % |
+| Ejecución del plan | Pruebas distintas aprobadas o fallidas / planificadas (21). Bloqueadas y no ejecutadas aparte | 21 / 21 = 100 % (0 bloqueadas, 0 no ejecutadas) |
+| Aprobación observada | Pruebas distintas aprobadas / ejecutadas | 21 / 21 = 100 % (una prueba cuenta como aprobada solo si pasó en sus dos vistas y en las dos ejecuciones) |
+| Logro demostrado | Requisitos con todas sus pruebas aprobadas en ambas ejecuciones / requisitos en alcance (9) | 8 / 9 = 88,9 % (R5 no demostrado) |
 
 La cobertura del diseño no puede llegar a 100 % porque R5 no tiene pruebas de interfaz; eso es una decisión de
 alcance, no un fallo. Estos porcentajes describen el entorno evaluado y no son una probabilidad de éxito en
@@ -303,20 +319,28 @@ se llena con RUN01 y RUN02. La matriz requisito por requisito con pantallas y se
 
 | Requisito o flujo | Afirmación | Criterios | Ejecuciones y evidencias | Resultado | Límite de validez | Riesgo pendiente | Próxima acción |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 / F01 | El catálogo que ve el visitante es el de inventory, y si inventory cae la pantalla lo dice y se recupera sin recargar | CA01 a CA04 | RUN01, RUN02 · P01 a P04 | | Siete productos; un solo equipo | Catálogo grande sin paginar | — |
-| R2 / F03 | Un pedido se crea con el total del servidor, no se duplica al reintentar y no se crea sin stock ni con inventory caído | CA05, CA07, CA08, CA09, CA20 | P05, P07, P08, P09, P20 | | La pérdida de respuesta es provocada en el navegador | Concurrencia desde la interfaz no probada (sí por API en Eval 2) | — |
-| R3 / F04 | El pago queda aprobado o rechazado solo por un aviso firmado, y un aviso repetido no cambia nada | CA06, CA10 | P06, P10 | | Proveedor simulado: vale para el contrato del webhook, no para un proveedor real | Integración con un proveedor real | Probar en el sandbox de un proveedor |
-| R4 / F02, F05, F06 | El cliente solo ve sus pedidos; la sesión vencida o cerrada deja de servir | CA05, CA11, CA12, CA13, CA16, CA19 | P05, P11, P12, P13, P16, P19 | | La sesión vencida se simula en la base | — | — |
+| R1 / F01 | El catálogo que ve el visitante es el de inventory, y si inventory cae la pantalla lo dice y se recupera sin recargar | CA01 a CA04 | RUN01, RUN02 · P01 a P04 | Demostrada (RUN01, RUN02) | Siete productos; un solo equipo | Catálogo grande sin paginar | — |
+| R2 / F03 | Un pedido se crea con el total del servidor, no se duplica al reintentar y no se crea sin stock ni con inventory caído | CA05, CA07, CA08, CA09, CA20 | P05, P07, P08, P09, P20 | Demostrada (RUN01, RUN02) | La pérdida de respuesta es provocada en el navegador | Concurrencia desde la interfaz no probada (sí por API en Eval 2) | — |
+| R3 / F04 | El pago queda aprobado o rechazado solo por un aviso firmado, y un aviso repetido no cambia nada | CA06, CA10 | P06, P10 | Demostrada con proveedor simulado (RUN01, RUN02) | Proveedor simulado: vale para el contrato del webhook, no para un proveedor real | Integración con un proveedor real | Probar en el sandbox de un proveedor |
+| R4 / F02, F05, F06 | El cliente solo ve sus pedidos; la sesión vencida o cerrada deja de servir | CA05, CA11, CA12, CA13, CA16, CA19 | P05, P11, P12, P13, P16, P19 | Demostrada (RUN01, RUN02) | La sesión vencida se simula en la base | — | — |
 | R5 / F10 | — | sin criterio de interfaz | sin prueba de interfaz | No demostrado desde el frontend | — | El operador no puede administrar el catálogo desde la tienda | Pantalla de administración |
-| R6 / F07, F08 | Anular y despachar cambian el estado correcto y el stock vuelve cuando corresponde | CA10, CA17, CA21 | P10, P17, P21 | | — | Estado "entregado" no se valida desde la interfaz en esta suite | — |
-| R7 / F09 | El operador ve las ventas y un cliente no puede pedirlas | CA15, CA17 | P15, P17 | | Pocos pedidos sintéticos | — | — |
-| R8 | Sin sesión o sin rol no se accede, un pedido ajeno no revela datos, GraphQL respeta límites y las evidencias no contienen credenciales | CA12, CA14, CA15, CA16, CA18 | P12, P14, P15, P16, P18 + regresión API | | HTTP local sin TLS; Vault en modo dev | TLS y Vault persistente en un despliegue real | — |
-| R9 | Un servicio caído produce un mensaje comprensible, sin datos perdidos ni presentados como completos, y el flujo se recupera | CA03, CA04, CA19, CA20 | P03, P04, P19, P20 | | Solo se probó la caída de inventory | Caída de orders, payments o GraphQL desde la interfaz | — |
+| R6 / F07, F08 | Anular y despachar cambian el estado correcto y el stock vuelve cuando corresponde | CA10, CA17, CA21 | P10, P17, P21 | Demostrada (RUN01, RUN02) | — | Estado "entregado" no se valida desde la interfaz en esta suite | — |
+| R7 / F09 | El operador ve las ventas y un cliente no puede pedirlas | CA15, CA17 | P15, P17 | Demostrada (RUN01, RUN02) | Pocos pedidos sintéticos | — | — |
+| R8 | Sin sesión o sin rol no se accede, un pedido ajeno no revela datos, GraphQL respeta límites y las evidencias no contienen credenciales | CA12, CA14, CA15, CA16, CA18 | P12, P14, P15, P16, P18 + regresión API | Demostrada en el entorno local (RUN01, RUN02; API 45/45) | HTTP local sin TLS; Vault en modo dev; MongoDB sin usuario por servicio | TLS, usuarios de MongoDB por servicio y Vault persistente | Activar autorización en MongoDB con un usuario por servicio y probar el rechazo entre dominios; TLS en el gateway |
+| R9 | Un servicio caído produce un mensaje comprensible, sin datos perdidos ni presentados como completos, y el flujo se recupera | CA03, CA04, CA19, CA20 | P03, P04, P19, P20 | Demostrada para la caída de inventory (RUN01, RUN02) | Solo se probó la caída de inventory | Caída de orders, payments o GraphQL desde la interfaz | — |
 
-**Conclusión global.** _Se redacta con los resultados reales, por ejemplo: "En la versión `<commit>`, ejecutada dos
-veces en el mismo equipo, los recorridos X e Y quedaron demostrados en el entorno evaluado; Z quedó parcial porque…;
-R5 no se demostró desde el frontend porque no tiene pantalla."_ Evitamos afirmaciones como "sin errores" o "listo
-para producción".
+**Conclusión global.** En la versión `d1b7148`, ejecutada dos veces (RUN01 y RUN02) en el mismo equipo desde el mismo
+estado inicial, los recorridos críticos de catálogo, pedido con pago y Mis pedidos funcionaron de extremo a extremo
+desde el navegador hasta MongoDB, en escritorio y en móvil emulado: la pantalla, la respuesta del gateway, el log de
+cada servicio y el documento guardado comparten la misma referencia de operación. También se cumplieron los rechazos
+(sin sesión, rol sin permiso, pedido ajeno, sesión vencida o cerrada, stock insuficiente, límites de GraphQL) y la
+caída controlada de inventory con su recuperación. Con eso consideramos demostrados en el entorno evaluado 8 de 9
+requisitos. R5 (administrar catálogo y stock) no se demostró porque no tiene pantalla. El pago vale solo para el
+contrato con nuestro proveedor simulado. No probamos concurrencia desde la interfaz, rendimiento, teléfonos físicos
+ni la caída de otros servicios distintos de inventory, y siguen pendientes TLS y los usuarios de MongoDB por
+servicio que nos pidieron en la Evaluación 2. En el protocolo responsivo quedó abierta INC-04: con sesión iniciada,
+el encabezado se desborda en 1024 px. No afirmamos que el sistema esté libre de errores ni listo para
+producción.
 
 ## 15. Amenazas a la validez y limitaciones
 
@@ -327,6 +351,13 @@ para producción".
   idempotencia, estados), no el comportamiento de un proveedor real.
 - **Entorno local:** un solo equipo, todo en `127.0.0.1`, HTTP sin TLS, Vault en modo dev, MongoDB sin
   autenticación. No representa la latencia ni las fallas de una red real.
+- **Observaciones de la Evaluación 2 que siguen abiertas:** el profesor nos pidió activar un usuario de MongoDB por
+  servicio (y demostrar que la credencial de un dominio no sirve en otro) y habilitar TLS. No alcanzamos a hacerlo
+  en esta entrega: activar la autorización de MongoDB exige cambiar `mongod.cfg` y reiniciar el servicio con
+  permisos de administrador, y TLS cambia la URL del gateway y obliga a confiar un certificado en el navegador, lo
+  que habría invalidado RUN01 y RUN02. Hoy el aislamiento por dominio es lógico (cada servicio usa solo su base) y no
+  lo impone MongoDB. Lo dejamos como la primera acción pendiente (sección 14, R8). La otra observación, el frontend
+  desconectado (Mis pedidos), sí quedó resuelta y probada (P11, P12, P19, P21).
 - **Observador que implementó el flujo:** quienes escribimos el frontend también escribimos las pruebas. Para
   reducirlo, cada prueba compara la pantalla contra una fuente independiente (MongoDB, una consulta posterior o los
   logs) y el protocolo se fijó antes de ejecutar.
@@ -341,12 +372,10 @@ para producción".
 
 ## 16. Contribuciones
 
-_Completar con los hashes reales (`git log --author`) y las ejecuciones de cada uno._
-
 | Integrante | Aporte en la Evaluación 3 | Respaldo |
 | --- | --- | --- |
-| Agustín Pacheco | Integración del frontend (catálogo, cuenta, pedido, pago, Mis pedidos, operador), cambios de backend para integrar (CORS, trazas, roles, sesión configurable, restauración), suite E2E, protocolo, matriz, bitácora, informe | commits `Eval3 I1-I2`, `frontend`, `pruebas`, `docs`; RUN01 |
-| David León | Revisión del protocolo antes de RUN01; revisión de la integración con orders, inventory, GraphQL y analítica (sus servicios de la Eval 2) | revisión registrada en el protocolo; commit de David; RUN02 si la ejecuta |
+| Agustín Pacheco | Integración del frontend (catálogo, cuenta, pedido, pago, Mis pedidos, operador), cambios de backend para integrar (CORS, trazas, roles, sesión configurable, restauración), suite E2E, protocolo, matriz, bitácora, informe | commits `8030a8c`, `4cf48fc`, `22856a9`, `d1b7148` y los de resultados; RUN01 y RUN02 |
+| David León | Revisión del protocolo (fichas de inventory, orders, GraphQL y analítica, sus servicios de la Eval 2). Por tiempo la revisión quedó registrada después de RUN01 y RUN02; no cambió criterios, así que no obliga a repetir pruebas | cabecera y registro de cambios del protocolo; su commit de revisión |
 
 ## 17. Protocolo manual de interfaz responsiva
 
@@ -356,14 +385,28 @@ una captura por ancho en `evidencias/MANUAL/`.
 
 | ID | Ancho | Paso | Esperado | 360 px | 768 px | 1024 px |
 | --- | --- | --- | --- | --- | --- | --- |
-| M01 | todos | Abrir la tienda | Catálogo legible, sin desplazamiento horizontal | | | |
-| M02 | 360, 768 | Abrir el menú y tocar "Ingresar" | El menú se cierra y se abre el modal de ingreso | | | |
-| M03 | todos | Ingresar como cliente A | El modal se cierra y el menú queda cerrado | | | |
-| M04 | todos | Llenar el pedido y confirmar | Campos y botones accesibles; comprobante visible completo | | | |
-| M05 | todos | Abrir Mis pedidos | Las tarjetas se leen completas, los botones se pueden tocar | | | |
-| M06 | todos | Ingresar como operador y abrir el panel | La tabla de despachos se puede recorrer sin romper la página | | | |
+| M01 | todos | Abrir la tienda | Catálogo legible, sin desplazamiento horizontal | cumple | cumple | cumple |
+| M02 | 360, 768 | Abrir el menú y tocar "Ingresar" | El menú se cierra y se abre el modal de ingreso | no cumple | no cumple | — |
+| M03 | todos | Ingresar como cliente A | El modal se cierra y el menú queda cerrado | cumple | cumple | cumple |
+| M04 | todos | Llenar el pedido y confirmar | Campos y botones accesibles; comprobante visible completo | cumple | cumple | cumple |
+| M05 | todos | Abrir Mis pedidos | Las tarjetas se leen completas, los botones se pueden tocar | cumple | cumple | cumple |
+| M06 | todos | Ingresar como operador y abrir el panel | La tabla de despachos se puede recorrer sin romper la página | cumple | cumple | no cumple |
 
-Ejecutor: `__________` · Fecha: `__________` · Commit: `__________`
+Ejecutor: Agustín Pacheco · Fecha: 2026-12-08, 22:40 (-03:00) · Commit de la aplicación: `d1b7148` · Chromium 131
+con ventanas de 360×780, 768×1024 y 1024×768. Por tiempo, los pasos los recorrió un script de Playwright que toma
+una captura por paso y ancho, y el cumple / no cumple lo decidimos mirando cada captura (y, para "sin
+desplazamiento horizontal", comparando el ancho del documento con el de la ventana). Capturas y tabla en
+[`evidencias/MANUAL/`](evidencias/MANUAL/). Datos restaurados antes y después.
+
+Resultados que no cumplen (registrados como incidencias abiertas en la sección 12):
+
+- **M02 en 360 y 768 px (INC-03):** en la captura tomada justo al abrirse el modal, el menú todavía se ve
+  cerrándose detrás (franja roja bajo el encabezado). Hipótesis, no confirmada: la captura cae dentro de la animación
+  de cierre de Bootstrap (unos 350 ms) y el menú termina de cerrarse; M03 confirma que después de ingresar el menú sí
+  queda cerrado. Falta repetirlo a mano con más espera.
+- **M06 en 1024 px (INC-04):** con la sesión del operador iniciada, el encabezado no cabe en 1024 px: el botón
+  "Hacer pedido" queda cortado en el borde derecho y aparece desplazamiento horizontal. En M01 (sin sesión) no pasa,
+  así que la causa probable es el texto "Hola, Operador" y el botón Salir, que agregan ancho al encabezado.
 
 ## 18. Guion de la defensa
 
@@ -373,7 +416,7 @@ Ejecutor: `__________` · Fecha: `__________` · Commit: `__________`
 | Flujo crítico elegido | Cualquiera de RC1 a RC3 en el navegador, con la "Ref. operación" en pantalla y la misma referencia en `backend/logs/*.log` y en MongoDB |
 | Rechazo o fallo controlado | Detener inventory (`detener.ps1 -Solo inventory`): catálogo con Reintentar, Mis pedidos con "Información incompleta"; levantarlo y recuperar |
 | Reconstruir una conclusión | Desde la matriz de conclusiones a la prueba, a `indice.md` de RUN01 y RUN02 y a la carpeta de evidencia |
-| Corrección con validación | INC-00 (menú móvil) y su comprobación en las capturas móviles de RUN01, o la incidencia de RUN01 que corresponda |
+| Corrección con validación | INC-00 (menú móvil) y su comprobación en las capturas móviles de RUN01, e INC-02 (script de ejecución) con RUN02 ya completa sin el problema |
 | Aportes de cada integrante | Sección 16 y `git log` |
 
 Si cambiamos algo durante la defensa, lo identificamos como una versión nueva; no altera los resultados entregados.

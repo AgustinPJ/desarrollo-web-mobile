@@ -1,0 +1,53 @@
+{
+  "prueba": "P10_pago_rechazado_anula_y_libera_stock",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:04:39-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "Al reservar, el stock bajó en 1",
+      "fuente": "MongoDB",
+      "esperado": 19,
+      "observado": 19,
+      "cumple": true
+    },
+    {
+      "descripcion": "Pedido anulado y stock devuelto",
+      "fuente": "MongoDB",
+      "esperado": {
+        "estado": "anulado",
+        "stock": 20
+      },
+      "observado": {
+        "estado": "anulado",
+        "stock": 20
+      },
+      "cumple": true
+    },
+    {
+      "descripcion": "Un pedido anulado ya no ofrece Pagar",
+      "fuente": "pantalla",
+      "esperado": 0,
+      "observado": 0,
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fin": "2026-12-08T22:04:50-03:00",
+  "correlation_ids": [
+    "156afd0f-5544-4400-a37d-875f62896e8c",
+    "25d00bcc-76c2-4c1b-a4b8-165885efcb68",
+    "2acf7817-d2ad-45dd-938e-82c255b0505e",
+    "2b314f87-4f26-4b7b-b4a7-431fab637db9",
+    "3f10038b-6882-42d1-9fc3-d54dff8eddce",
+    "5fe5744d-6488-42b1-a44e-39be22e5f21c",
+    "7f69c825-e400-4089-8796-8473d374b9e3",
+    "bd303ac5-3618-40b3-a2ab-41455fad57b6",
+    "bfc27f23-30b3-4e1d-a4aa-15dbd2c8bfe0",
+    "d4784b0c-e766-4df2-b8e6-db52d0f8d20f",
+    "e9a8cab4-f43d-462b-aa0d-711f4e770566",
+    "proveedor-97aa2d7cc4b9"
+  ]
+}

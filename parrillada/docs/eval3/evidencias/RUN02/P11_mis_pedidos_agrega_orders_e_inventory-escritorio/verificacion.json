@@ -1,0 +1,53 @@
+{
+  "prueba": "P11_mis_pedidos_agrega_orders_e_inventory",
+  "vista": "escritorio",
+  "inicio": "2026-12-08T22:24:13-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "Los pedidos y totales en pantalla = orders_db del cliente A",
+      "fuente": "pantalla vs MongoDB",
+      "esperado": {
+        "6b18adbedd1a0ea2caec8e11": 64990,
+        "6b18ad77dd1a0ea2caec8e0a": 14990,
+        "6b18ad6cdd1a0ea2caec8e09": 14990,
+        "6b18ad05dd1a0ea2caec8e02": 14990,
+        "6b18acf1dd1a0ea2caec8e01": 14990
+      },
+      "observado": {
+        "6b18adbedd1a0ea2caec8e11": 64990,
+        "6b18ad77dd1a0ea2caec8e0a": 14990,
+        "6b18ad6cdd1a0ea2caec8e09": 14990,
+        "6b18ad05dd1a0ea2caec8e02": 14990,
+        "6b18acf1dd1a0ea2caec8e01": 14990
+      },
+      "cumple": true
+    },
+    {
+      "descripcion": "El ítem muestra el formato que viene de inventory (agregación)",
+      "fuente": "pantalla",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    },
+    {
+      "descripcion": "Respuesta GraphQL sin errores",
+      "fuente": "red.json",
+      "esperado": [],
+      "observado": [],
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "correlation_id_graphql": "aa3539f7-b5a3-4ff9-b3a9-658d9e3e70b6",
+  "fin": "2026-12-08T22:24:19-03:00",
+  "correlation_ids": [
+    "193e3849-8e9c-4d3a-8b9e-d0e3535ba416",
+    "67dc7af5-c3e4-483e-a363-8da82bf98d08",
+    "aa3539f7-b5a3-4ff9-b3a9-658d9e3e70b6",
+    "e5c1e940-fe46-47a6-b5c3-d6331c8e3880",
+    "f6f5a9c4-cb46-448a-ab2d-1467b7a796f6"
+  ]
+}

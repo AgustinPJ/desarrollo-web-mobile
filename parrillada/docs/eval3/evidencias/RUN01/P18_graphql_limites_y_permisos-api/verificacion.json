@@ -1,0 +1,420 @@
+{
+  "prueba": "P18_graphql_limites_y_permisos",
+  "vista": "api",
+  "inicio": "2026-12-08T22:06:52-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "Profundidad 4 (la máxima del esquema) se acepta sin errores",
+      "fuente": "API",
+      "esperado": [
+        200,
+        false
+      ],
+      "observado": [
+        200,
+        false
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "Profundidad 5 se rechaza en validación (400, límite 4)",
+      "fuente": "API",
+      "esperado": [
+        400,
+        true
+      ],
+      "observado": [
+        400,
+        true
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "limit fuera de rango se rechaza",
+      "fuente": "API",
+      "esperado": "PARAMETRO_INVALIDO",
+      "observado": "PARAMETRO_INVALIDO",
+      "cumple": true
+    },
+    {
+      "descripcion": "Un cliente no ve el campo stock (autorización por campo)",
+      "fuente": "API",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    }
+  ],
+  "viewport": "sin navegador (API)",
+  "respuestas": {
+    "limite": {
+      "data": {
+        "misPedidos": {
+          "items": [
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Costillar BBQ maple"
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Costillar BBQ maple"
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Asado de tira Angus"
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Asado de tira Angus"
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Caja quincho"
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Caja quincho"
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Asado de tira Angus"
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Asado de tira Angus"
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Asado de tira Angus"
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "nombre": "Asado de tira Angus"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "excede": "{\"errors\":[{\"message\":\"'' exceeds maximum operation depth of 4\",\"extensions\":{\"code\":\"GRAPHQL_VALIDATION_FAILED\"}},{\"message\":\"Field \\\"nombre\\\" must not have a selection since type \\\"String!\\\" has no subfields.\",\"extensions\":{\"code\":\"GRAPHQL_VALIDATION_FAILED\"}}]}\n",
+    "paginacion": {
+      "errors": [
+        {
+          "message": "limit debe estar entre 1 y 20",
+          "path": [
+            "misPedidos"
+          ],
+          "extensions": {
+            "code": "PARAMETRO_INVALIDO"
+          }
+        }
+      ],
+      "data": null
+    },
+    "campo_stock": {
+      "errors": [
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            0,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        },
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            1,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        },
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            2,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        },
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            3,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        },
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            4,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        },
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            5,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        },
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            6,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        },
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            7,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        },
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            8,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        },
+        {
+          "message": "Campo restringido",
+          "path": [
+            "misPedidos",
+            "items",
+            9,
+            "items",
+            0,
+            "producto",
+            "stock"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        }
+      ],
+      "data": {
+        "misPedidos": {
+          "items": [
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "producto": {
+                    "stock": null
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "fin": "2026-12-08T22:06:55-03:00",
+  "correlation_ids": [
+    "158fbb43-e245-41ea-9750-ba711a82f26d",
+    "b6116f95-322c-42cf-839e-b4099cf5b499",
+    "c4080735-5978-41eb-a64c-807ea51f4eb5",
+    "f99587fa-ee29-491f-a51f-d73fc2aba53f"
+  ]
+}

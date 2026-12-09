@@ -1,0 +1,56 @@
+{
+  "prueba": "P07_stock_insuficiente_rechaza_sin_efectos",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:03:50-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "La interfaz explica el rechazo (409 de inventory a través de orders)",
+      "fuente": "pantalla",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    },
+    {
+      "descripcion": "Estado HTTP de la respuesta",
+      "fuente": "pantalla/red",
+      "esperado": "409",
+      "observado": "409",
+      "cumple": true
+    },
+    {
+      "descripcion": "No se creó ningún pedido para el usuario",
+      "fuente": "MongoDB",
+      "esperado": 0,
+      "observado": 0,
+      "cumple": true
+    },
+    {
+      "descripcion": "El stock no cambió (sigue en 1)",
+      "fuente": "MongoDB",
+      "esperado": 1,
+      "observado": 1,
+      "cumple": true
+    },
+    {
+      "descripcion": "Los datos siguen en el formulario para corregir",
+      "fuente": "pantalla",
+      "esperado": "2",
+      "observado": "2",
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fin": "2026-12-08T22:04:00-03:00",
+  "correlation_ids": [
+    "037ae9eb-d481-4498-8e74-b383c44871e7",
+    "10062a43-0ced-4e81-a437-c7932866f37d",
+    "10810ce3-2dad-4073-8900-2c20741db111",
+    "53f2158c-8506-48a1-a6a9-53420541013d",
+    "82266019-d5b2-4ebd-9abb-3c3e71823e6e",
+    "9079c35a-75ad-4921-ac8e-2b252e43db77",
+    "aa58a851-c1f9-4c59-9f15-48e182e420fc"
+  ]
+}

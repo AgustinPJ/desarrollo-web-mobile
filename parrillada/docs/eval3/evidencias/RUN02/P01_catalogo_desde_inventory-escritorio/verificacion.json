@@ -1,0 +1,123 @@
+{
+  "prueba": "P01_catalogo_desde_inventory",
+  "vista": "escritorio",
+  "inicio": "2026-12-08T22:22:09-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "La pantalla pidió el catálogo al gateway (no a un archivo local)",
+      "fuente": "red.json",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    },
+    {
+      "descripcion": "Productos, precios y disponibilidad en pantalla = respuesta de la API",
+      "fuente": "pantalla vs GET /api/v1/productos",
+      "esperado": {
+        "PACK-01": {
+          "precio": "$34.990",
+          "agotado": false
+        },
+        "PACK-02": {
+          "precio": "$64.990",
+          "agotado": false
+        },
+        "PARR-01": {
+          "precio": "$14.990",
+          "agotado": false
+        },
+        "PARR-02": {
+          "precio": "$17.500",
+          "agotado": false
+        },
+        "PARR-03": {
+          "precio": "$21.990",
+          "agotado": true
+        },
+        "SMOK-01": {
+          "precio": "$28.500",
+          "agotado": false
+        },
+        "SMOK-02": {
+          "precio": "$19.990",
+          "agotado": false
+        }
+      },
+      "observado": {
+        "PACK-01": {
+          "precio": "$34.990",
+          "agotado": false
+        },
+        "PACK-02": {
+          "precio": "$64.990",
+          "agotado": false
+        },
+        "PARR-01": {
+          "precio": "$14.990",
+          "agotado": false
+        },
+        "PARR-02": {
+          "precio": "$17.500",
+          "agotado": false
+        },
+        "PARR-03": {
+          "precio": "$21.990",
+          "agotado": true
+        },
+        "SMOK-01": {
+          "precio": "$28.500",
+          "agotado": false
+        },
+        "SMOK-02": {
+          "precio": "$19.990",
+          "agotado": false
+        }
+      },
+      "cumple": true
+    },
+    {
+      "descripcion": "Disponibilidad coherente con el stock en inventory_db",
+      "fuente": "MongoDB inventory_db.productos",
+      "esperado": {
+        "PARR-01": true,
+        "PARR-02": true,
+        "PARR-03": false,
+        "SMOK-01": true,
+        "SMOK-02": true,
+        "PACK-01": true,
+        "PACK-02": true
+      },
+      "observado": {
+        "PACK-01": true,
+        "PACK-02": true,
+        "PARR-01": true,
+        "PARR-02": true,
+        "PARR-03": false,
+        "SMOK-01": true,
+        "SMOK-02": true
+      },
+      "cumple": true
+    },
+    {
+      "descripcion": "El filtro 'Smoked & Ready' muestra solo esa línea",
+      "fuente": "pantalla vs API",
+      "esperado": [
+        "SMOK-01",
+        "SMOK-02"
+      ],
+      "observado": [
+        "SMOK-01",
+        "SMOK-02"
+      ],
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fin": "2026-12-08T22:22:12-03:00",
+  "correlation_ids": [
+    "5590b36a-e5e5-43fd-a0d3-4b882af91a42"
+  ]
+}

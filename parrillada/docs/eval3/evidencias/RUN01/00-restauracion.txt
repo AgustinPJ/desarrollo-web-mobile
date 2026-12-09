@@ -1,0 +1,12 @@
+[ok] orders_db.pedidos: 0 documentos borrados
+[ok] inventory_db.reservas: 0 documentos borrados
+[ok] payments_db.pagos: 0 documentos borrados
+[ok] payments_db.eventos: 0 documentos borrados
+[ok] auth_db.sesiones: 0 documentos borrados
+[ok] auth_db.usuarios: 3 documentos borrados
+[ok] clients_db.clientes: 3 documentos borrados
+[ok] 7 productos cargados en inventory_db
+[ok] operador operador@tiendadelfuego.cl
+[ok] cliente carlos.silva@correo.test
+[ok] cliente ana.rojas@correo.test
+[estado] pedidos=0 pagos=0 usuarios=3 stock={'PACK-01': 20, 'PACK-02': 20, 'PARR-01': 20, 'PARR-02': 20, 'PARR-03': 0, 'SMOK-01': 20, 'SMOK-02': 20}

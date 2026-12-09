@@ -1,0 +1,90 @@
+{
+  "prueba": "P05_registro_compra_y_persistencia",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:22:32-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "El formulario toma nombre y correo del perfil (clients)",
+      "fuente": "pantalla",
+      "esperado": [
+        "Pedro Prueba",
+        "p05.91c06022@correo.test"
+      ],
+      "observado": [
+        "Pedro Prueba",
+        "p05.91c06022@correo.test"
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "Total en pantalla = 2 x 19.990 calculado por el servidor",
+      "fuente": "pantalla",
+      "esperado": "$39.980",
+      "observado": "$39.980",
+      "cumple": true
+    },
+    {
+      "descripcion": "Pedido persistido en orders_db con total, estado, dueño y correlation id",
+      "fuente": "MongoDB orders_db.pedidos",
+      "esperado": {
+        "total": 39980,
+        "estado": "pendiente",
+        "user_id": "6b18ad5cdfff098b37057e61",
+        "cid": "494d9f4d-200e-48ef-9a58-88ea4f68f87c"
+      },
+      "observado": {
+        "total": 39980,
+        "estado": "pendiente",
+        "user_id": "6b18ad5cdfff098b37057e61",
+        "cid": "494d9f4d-200e-48ef-9a58-88ea4f68f87c"
+      },
+      "cumple": true
+    },
+    {
+      "descripcion": "Stock de SMOK-02 descontado en 2 en inventory_db",
+      "fuente": "MongoDB inventory_db.productos",
+      "esperado": 14,
+      "observado": 14,
+      "cumple": true
+    },
+    {
+      "descripcion": "Tras recargar, Mis pedidos muestra el pedido pendiente",
+      "fuente": "pantalla (GraphQL misPedidos)",
+      "esperado": "pendiente",
+      "observado": "pendiente",
+      "cumple": true
+    },
+    {
+      "descripcion": "En una sesión nueva el pedido sigue visible con el mismo total",
+      "fuente": "pantalla (nueva sesión)",
+      "esperado": "Total $39.980",
+      "observado": "Total $39.980",
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "pedido_id": "6b18ad5fdd1a0ea2caec8e08",
+  "correlation_id_creacion": "494d9f4d-200e-48ef-9a58-88ea4f68f87c",
+  "fin": "2026-12-08T22:22:47-03:00",
+  "correlation_ids": [
+    "028e0d4c-419d-4897-8015-08faaaeef906",
+    "0eb1feb9-be77-4554-9f9f-7412b09b3bd6",
+    "1fd1162d-8a93-466a-9e7b-642237632f2c",
+    "3352ab1f-882e-4152-b8a0-c30cd9707657",
+    "33e9a06e-a1a1-40d5-9076-73e8625e4245",
+    "35e58d55-563d-439f-8faa-92280a30e297",
+    "494d9f4d-200e-48ef-9a58-88ea4f68f87c",
+    "5201c72d-9be3-4a9f-b432-491c61db97e0",
+    "58113b60-71bb-49f9-bcc6-a27e9b84c3b6",
+    "648606aa-52c1-49f8-829a-ecc554124029",
+    "75d9d7cc-91e2-4c45-951a-fba352f60e5c",
+    "944c1fd3-16f1-442c-806a-25f8911b8480",
+    "b8d3a80e-b8cc-4cb0-a9d2-5653af68a370",
+    "c10b7372-161b-4810-b84c-68b8803e41ea",
+    "d7607326-b7cc-49db-9c87-3a833b72aa51",
+    "ed03183d-5fdd-4515-87e9-7c2bb8cb79e0"
+  ]
+}

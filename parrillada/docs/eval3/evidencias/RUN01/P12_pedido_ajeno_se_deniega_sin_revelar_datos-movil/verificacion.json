@@ -1,0 +1,68 @@
+{
+  "prueba": "P12_pedido_ajeno_se_deniega_sin_revelar_datos",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:05:15-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "Mis pedidos de B no incluye el pedido de A",
+      "fuente": "pantalla",
+      "esperado": false,
+      "observado": false,
+      "cumple": true
+    },
+    {
+      "descripcion": "El detalle responde 'no encontrado' (no revela que existe)",
+      "fuente": "pantalla",
+      "esperado": "no-encontrado",
+      "observado": "no-encontrado",
+      "cumple": true
+    },
+    {
+      "descripcion": "La pantalla no muestra la dirección de A",
+      "fuente": "pantalla",
+      "esperado": false,
+      "observado": false,
+      "cumple": true
+    },
+    {
+      "descripcion": "GraphQL devolvió resumenPedido = null",
+      "fuente": "red.json",
+      "esperado": null,
+      "observado": null,
+      "cumple": true
+    },
+    {
+      "descripcion": "B tampoco puede pagar el pedido de A (API)",
+      "fuente": "API",
+      "esperado": 404,
+      "observado": 404,
+      "cumple": true
+    },
+    {
+      "descripcion": "El pedido de A no se modificó",
+      "fuente": "MongoDB",
+      "esperado": [
+        "pendiente",
+        1
+      ],
+      "observado": [
+        "pendiente",
+        1
+      ],
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fin": "2026-12-08T22:05:24-03:00",
+  "correlation_ids": [
+    "3ac8b77b-7fff-46ac-9bd2-58f4a0a2202d",
+    "59966711-46db-4e97-9fc6-f1197de30946",
+    "96ae993d-25f9-48a3-b2c1-25ac2663cbb9",
+    "972e39f1-0f76-49ba-9af7-3898219edaeb",
+    "c9b3b6cc-e53d-4cab-9e7e-276aacd65649",
+    "f3f20ec9-32ce-4399-aca8-1137d6fe8a8f"
+  ]
+}

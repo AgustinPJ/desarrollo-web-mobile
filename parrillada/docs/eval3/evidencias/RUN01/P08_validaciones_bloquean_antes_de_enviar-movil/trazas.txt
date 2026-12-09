@@ -1,0 +1,14 @@
+[inventory] 2026-12-08 22:04:06,445 INFO inventory cid=829d845d-db1a-493f-9136-a57894cbc549 llamador=gateway GET /productos -> 200 1ms
+[gateway] 2026-12-08 22:04:06,452 INFO gateway cid=829d845d-db1a-493f-9136-a57894cbc549 ip=127.0.0.1 GET /api/v1/productos -> 200 304ms user=-
+[auth] 2026-12-08 22:04:08,633 INFO auth cid=e9304ddc-be96-4ac6-a3c4-104fd2b462bf llamador=gateway POST /login -> 200 261ms
+[gateway] 2026-12-08 22:04:08,638 INFO gateway cid=e9304ddc-be96-4ac6-a3c4-104fd2b462bf ip=127.0.0.1 POST /api/v1/auth/login -> 200 587ms user=-
+[auth] 2026-12-08 22:04:08,989 INFO auth cid=f30670c8-164a-43cc-a157-408ac22dfc38 llamador=gateway POST /introspect -> 200 2ms
+[clients] 2026-12-08 22:04:09,309 INFO clients cid=f30670c8-164a-43cc-a157-408ac22dfc38 llamador=gateway GET /clientes/me -> 200 1ms
+[gateway] 2026-12-08 22:04:09,315 INFO gateway cid=f30670c8-164a-43cc-a157-408ac22dfc38 ip=127.0.0.1 GET /api/v1/clientes/me -> 200 671ms user=6b18a830d35c8e4797338934
+[inventory] 2026-12-08 22:04:09,614 INFO inventory cid=05f4853a-6635-49d9-be87-0fb77aadca52 llamador=gateway GET /productos -> 200 1ms
+[gateway] 2026-12-08 22:04:09,925 INFO gateway cid=05f4853a-6635-49d9-be87-0fb77aadca52 ip=127.0.0.1 GET /api/v1/productos -> 200 606ms user=-
+[auth] 2026-12-08 22:04:09,931 INFO auth cid=ae32ae11-781c-4084-9aad-175c979ecaa3 llamador=gateway POST /introspect -> 200 2ms
+[orders] 2026-12-08 22:04:10,246 INFO orders cid=ae32ae11-781c-4084-9aad-175c979ecaa3 llamador=graphql GET /orders -> 200 3ms
+[inventory] 2026-12-08 22:04:10,250 INFO inventory cid=ae32ae11-781c-4084-9aad-175c979ecaa3 llamador=graphql GET /productos -> 200 1ms
+[graphql] 2026-12-08 22:04:10,252 INFO graphql cid=ae32ae11-781c-4084-9aad-175c979ecaa3 llamador=gateway POST /graphql -> 200 13ms
+[gateway] 2026-12-08 22:04:10,258 INFO gateway cid=ae32ae11-781c-4084-9aad-175c979ecaa3 ip=127.0.0.1 POST /api/v1/graphql -> 200 644ms user=6b18a830d35c8e4797338934

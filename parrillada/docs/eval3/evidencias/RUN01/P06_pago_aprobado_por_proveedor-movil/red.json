@@ -1,0 +1,725 @@
+[
+  {
+    "hora": "2026-12-08T22:03:29-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 200,
+    "correlation_id": "488eafe0-0aa2-4214-8f1d-d48195c205e1",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": [
+      {
+        "id": "PACK-01",
+        "nombre": "Pack familiar parrillero",
+        "linea": "Cajas Parrilleras",
+        "formato": "4 personas",
+        "descripcion": "Asado de tira, entraña, longanizas, carbón y sal de mar.",
+        "precio": 34990,
+        "disponible": true
+      },
+      {
+        "id": "PACK-02",
+        "nombre": "Caja quincho",
+        "linea": "Cajas Parrilleras",
+        "formato": "8 personas",
+        "descripcion": "Selección de cortes, longanizas artesanales, choripanes y carbón premium.",
+        "precio": 64990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-01",
+        "nombre": "Asado de tira Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte con hueso y buena infiltración, ideal para cocción lenta a fuego medio.",
+        "precio": 14990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-02",
+        "nombre": "Entraña fina seleccionada",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte jugoso y de cocción rápida, limpio y listo para fuego fuerte.",
+        "precio": 17500,
+        "disponible": true
+      },
+      {
+        "id": "PARR-03",
+        "nombre": "Lomo vetado Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Marmoleo intenso y sabor profundo, para sellar y servir a punto.",
+        "precio": 21990,
+        "disponible": false
+      },
+      {
+        "id": "SMOK-01",
+        "nombre": "Brisket ahumado al vacío",
+        "linea": "Smoked & Ready",
+        "formato": "1,5 kg",
+        "descripcion": "12 horas en leña de roble. Se regenera en 15 minutos.",
+        "precio": 28500,
+        "disponible": true
+      },
+      {
+        "id": "SMOK-02",
+        "nombre": "Costillar BBQ maple",
+        "linea": "Smoked & Ready",
+        "formato": "1,2 kg",
+        "descripcion": "Costillar de cerdo ahumado con glaseado de maple y especias.",
+        "precio": 19990,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "hora": "2026-12-08T22:03:31-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "estado": 200,
+    "correlation_id": "9789cefe-e7d9-4440-a8cc-fc13bbf2076d",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": {
+      "correo": "carlos.silva@correo.test",
+      "password": "***"
+    },
+    "respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800
+    }
+  },
+  {
+    "hora": "2026-12-08T22:03:32-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/clientes/me",
+    "estado": 200,
+    "correlation_id": "ff7db5ef-f4b0-4c54-b660-99b10de85eca",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": null,
+    "respuesta": {
+      "user_id": "6b18a830d35c8e4797338934",
+      "nombre": "Carlos Silva",
+      "correo": "carlos.silva@correo.test",
+      "direccion": "Av. Las Parcelas 1234, Talagante",
+      "roles": [
+        "cliente"
+      ]
+    }
+  },
+  {
+    "hora": "2026-12-08T22:03:33-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 200,
+    "correlation_id": "cd82ca85-d663-4e55-815b-a772f064b3e4",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": [
+      {
+        "id": "PACK-01",
+        "nombre": "Pack familiar parrillero",
+        "linea": "Cajas Parrilleras",
+        "formato": "4 personas",
+        "descripcion": "Asado de tira, entraña, longanizas, carbón y sal de mar.",
+        "precio": 34990,
+        "disponible": true
+      },
+      {
+        "id": "PACK-02",
+        "nombre": "Caja quincho",
+        "linea": "Cajas Parrilleras",
+        "formato": "8 personas",
+        "descripcion": "Selección de cortes, longanizas artesanales, choripanes y carbón premium.",
+        "precio": 64990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-01",
+        "nombre": "Asado de tira Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte con hueso y buena infiltración, ideal para cocción lenta a fuego medio.",
+        "precio": 14990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-02",
+        "nombre": "Entraña fina seleccionada",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte jugoso y de cocción rápida, limpio y listo para fuego fuerte.",
+        "precio": 17500,
+        "disponible": true
+      },
+      {
+        "id": "PARR-03",
+        "nombre": "Lomo vetado Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Marmoleo intenso y sabor profundo, para sellar y servir a punto.",
+        "precio": 21990,
+        "disponible": false
+      },
+      {
+        "id": "SMOK-01",
+        "nombre": "Brisket ahumado al vacío",
+        "linea": "Smoked & Ready",
+        "formato": "1,5 kg",
+        "descripcion": "12 horas en leña de roble. Se regenera en 15 minutos.",
+        "precio": 28500,
+        "disponible": true
+      },
+      {
+        "id": "SMOK-02",
+        "nombre": "Costillar BBQ maple",
+        "linea": "Smoked & Ready",
+        "formato": "1,2 kg",
+        "descripcion": "Costillar de cerdo ahumado con glaseado de maple y especias.",
+        "precio": 19990,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "hora": "2026-12-08T22:03:33-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "b967966b-46a3-4308-9ef5-6dcc44bc30f0",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery MisPedidos($limit: Int) {\n  misPedidos(limit: $limit) {\n    total\n    items {\n      id estado total fechaEntrega direccionEntrega creado\n      items { productoId nombre cantidad subtotal producto { nombre formato } }\n    }\n  }\n}",
+      "variables": {
+        "limit": 20
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": {
+          "total": 3,
+          "items": [
+            {
+              "id": "6b18a8dadd1a0ea2caec8dd4",
+              "estado": "pagado",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:03:22.429000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a872dd1a0ea2caec8dcd",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:01:38.487000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a85ddd1a0ea2caec8dcc",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:01:17.942000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "hora": "2026-12-08T22:03:35-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/pedidos",
+    "estado": 201,
+    "correlation_id": "33256b35-8915-4f5b-88e2-7d68680e8231",
+    "idempotency_key": "fed42f3c-d33f-4124-beb7-241488b6b57c",
+    "con_sesion": true,
+    "solicitud": {
+      "items": [
+        {
+          "producto_id": "PARR-01",
+          "cantidad": 1
+        }
+      ],
+      "direccion_entrega": "Av. Las Parcelas 1234, Talagante",
+      "fecha_entrega": "2026-12-11"
+    },
+    "respuesta": {
+      "id": "6b18a8e7dd1a0ea2caec8dd5",
+      "user_id": "6b18a830d35c8e4797338934",
+      "items": [
+        {
+          "producto_id": "PARR-01",
+          "nombre": "Asado de tira Angus",
+          "cantidad": 1,
+          "precio_unitario": 14990,
+          "subtotal": 14990
+        }
+      ],
+      "total": 14990,
+      "direccion_entrega": "Av. Las Parcelas 1234, Talagante",
+      "fecha_entrega": "2026-12-11",
+      "estado": "pendiente",
+      "historial": [
+        {
+          "estado": "pendiente",
+          "fecha": "2026-12-09T01:03:35.558495+00:00",
+          "por": "cliente",
+          "motivo": null,
+          "correlation_id": "33256b35-8915-4f5b-88e2-7d68680e8231"
+        }
+      ],
+      "creado": "2026-12-09T01:03:35.558495+00:00"
+    }
+  },
+  {
+    "hora": "2026-12-08T22:03:36-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 200,
+    "correlation_id": "15976761-246c-4f60-a732-11c538c0686f",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": [
+      {
+        "id": "PACK-01",
+        "nombre": "Pack familiar parrillero",
+        "linea": "Cajas Parrilleras",
+        "formato": "4 personas",
+        "descripcion": "Asado de tira, entraña, longanizas, carbón y sal de mar.",
+        "precio": 34990,
+        "disponible": true
+      },
+      {
+        "id": "PACK-02",
+        "nombre": "Caja quincho",
+        "linea": "Cajas Parrilleras",
+        "formato": "8 personas",
+        "descripcion": "Selección de cortes, longanizas artesanales, choripanes y carbón premium.",
+        "precio": 64990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-01",
+        "nombre": "Asado de tira Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte con hueso y buena infiltración, ideal para cocción lenta a fuego medio.",
+        "precio": 14990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-02",
+        "nombre": "Entraña fina seleccionada",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte jugoso y de cocción rápida, limpio y listo para fuego fuerte.",
+        "precio": 17500,
+        "disponible": true
+      },
+      {
+        "id": "PARR-03",
+        "nombre": "Lomo vetado Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Marmoleo intenso y sabor profundo, para sellar y servir a punto.",
+        "precio": 21990,
+        "disponible": false
+      },
+      {
+        "id": "SMOK-01",
+        "nombre": "Brisket ahumado al vacío",
+        "linea": "Smoked & Ready",
+        "formato": "1,5 kg",
+        "descripcion": "12 horas en leña de roble. Se regenera en 15 minutos.",
+        "precio": 28500,
+        "disponible": true
+      },
+      {
+        "id": "SMOK-02",
+        "nombre": "Costillar BBQ maple",
+        "linea": "Smoked & Ready",
+        "formato": "1,2 kg",
+        "descripcion": "Costillar de cerdo ahumado con glaseado de maple y especias.",
+        "precio": 19990,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "hora": "2026-12-08T22:03:37-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "fa66785b-8366-48b8-bc33-13e92521a124",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery MisPedidos($limit: Int) {\n  misPedidos(limit: $limit) {\n    total\n    items {\n      id estado total fechaEntrega direccionEntrega creado\n      items { productoId nombre cantidad subtotal producto { nombre formato } }\n    }\n  }\n}",
+      "variables": {
+        "limit": 20
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": {
+          "total": 4,
+          "items": [
+            {
+              "id": "6b18a8e7dd1a0ea2caec8dd5",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:03:35.558000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a8dadd1a0ea2caec8dd4",
+              "estado": "pagado",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:03:22.429000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a872dd1a0ea2caec8dcd",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:01:38.487000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a85ddd1a0ea2caec8dcc",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:01:17.942000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "hora": "2026-12-08T22:03:37-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/pagos",
+    "estado": 201,
+    "correlation_id": "5a53dac4-f806-4a99-ae61-f50ebaba23d8",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "order_id": "6b18a8e7dd1a0ea2caec8dd5"
+    },
+    "respuesta": {
+      "payment_id": "e6b90a63-7b85-4e87-a83e-d3479a32470d",
+      "order_id": "6b18a8e7dd1a0ea2caec8dd5",
+      "monto": 14990,
+      "estado": "pendiente",
+      "url_pago": "https://sandbox.proveedor.test/pagar/e6b90a63-7b85-4e87-a83e-d3479a32470d"
+    }
+  },
+  {
+    "hora": "2026-12-08T22:03:38-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "b9e62122-8e8b-4c92-bee4-5d778838a499",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery MisPedidos($limit: Int) {\n  misPedidos(limit: $limit) {\n    total\n    items {\n      id estado total fechaEntrega direccionEntrega creado\n      items { productoId nombre cantidad subtotal producto { nombre formato } }\n    }\n  }\n}",
+      "variables": {
+        "limit": 20
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": {
+          "total": 4,
+          "items": [
+            {
+              "id": "6b18a8e7dd1a0ea2caec8dd5",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:03:35.558000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a8dadd1a0ea2caec8dd4",
+              "estado": "pagado",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:03:22.429000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a872dd1a0ea2caec8dcd",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:01:38.487000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a85ddd1a0ea2caec8dcc",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:01:17.942000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "hora": "2026-12-08T22:03:40-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "7811b73b-11b1-4389-b50d-9ede586bf017",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery MisPedidos($limit: Int) {\n  misPedidos(limit: $limit) {\n    total\n    items {\n      id estado total fechaEntrega direccionEntrega creado\n      items { productoId nombre cantidad subtotal producto { nombre formato } }\n    }\n  }\n}",
+      "variables": {
+        "limit": 20
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": {
+          "total": 4,
+          "items": [
+            {
+              "id": "6b18a8e7dd1a0ea2caec8dd5",
+              "estado": "pagado",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:03:35.558000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a8dadd1a0ea2caec8dd4",
+              "estado": "pagado",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:03:22.429000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a872dd1a0ea2caec8dcd",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:01:38.487000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6b18a85ddd1a0ea2caec8dcc",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:01:17.942000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+]

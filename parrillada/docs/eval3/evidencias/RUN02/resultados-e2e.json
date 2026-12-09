@@ -1,0 +1,314 @@
+[
+  {
+    "prueba": "P03_P04_catalogo_inventory_caido_y_recuperacion",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 13.8,
+    "motivo": "",
+    "hora": "2026-12-08T22:20:31-03:00"
+  },
+  {
+    "prueba": "P03_P04_catalogo_inventory_caido_y_recuperacion",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 11.7,
+    "motivo": "",
+    "hora": "2026-12-08T22:20:47-03:00"
+  },
+  {
+    "prueba": "P19_mis_pedidos_incompleto_con_inventory_caido",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 19.4,
+    "motivo": "",
+    "hora": "2026-12-08T22:21:08-03:00"
+  },
+  {
+    "prueba": "P19_mis_pedidos_incompleto_con_inventory_caido",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 20.0,
+    "motivo": "",
+    "hora": "2026-12-08T22:21:28-03:00"
+  },
+  {
+    "prueba": "P20_pedido_con_inventory_caido_no_se_guarda",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 19.4,
+    "motivo": "",
+    "hora": "2026-12-08T22:21:48-03:00"
+  },
+  {
+    "prueba": "P20_pedido_con_inventory_caido_no_se_guarda",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 20.0,
+    "motivo": "",
+    "hora": "2026-12-08T22:22:09-03:00"
+  },
+  {
+    "prueba": "P01_catalogo_desde_inventory",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 2.5,
+    "motivo": "",
+    "hora": "2026-12-08T22:22:12-03:00"
+  },
+  {
+    "prueba": "P01_catalogo_desde_inventory",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 2.6,
+    "motivo": "",
+    "hora": "2026-12-08T22:22:15-03:00"
+  },
+  {
+    "prueba": "P02_producto_agotado_no_se_puede_pedir",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 1.2,
+    "motivo": "",
+    "hora": "2026-12-08T22:22:17-03:00"
+  },
+  {
+    "prueba": "P02_producto_agotado_no_se_puede_pedir",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 1.3,
+    "motivo": "",
+    "hora": "2026-12-08T22:22:19-03:00"
+  },
+  {
+    "prueba": "P05_registro_compra_y_persistencia",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 12.2,
+    "motivo": "",
+    "hora": "2026-12-08T22:22:32-03:00"
+  },
+  {
+    "prueba": "P05_registro_compra_y_persistencia",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 14.5,
+    "motivo": "",
+    "hora": "2026-12-08T22:22:47-03:00"
+  },
+  {
+    "prueba": "P06_pago_aprobado_por_proveedor",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 9.9,
+    "motivo": "",
+    "hora": "2026-12-08T22:22:58-03:00"
+  },
+  {
+    "prueba": "P06_pago_aprobado_por_proveedor",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 10.3,
+    "motivo": "",
+    "hora": "2026-12-08T22:23:08-03:00"
+  },
+  {
+    "prueba": "P07_stock_insuficiente_rechaza_sin_efectos",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 6.5,
+    "motivo": "",
+    "hora": "2026-12-08T22:23:16-03:00"
+  },
+  {
+    "prueba": "P07_stock_insuficiente_rechaza_sin_efectos",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 8.4,
+    "motivo": "",
+    "hora": "2026-12-08T22:23:25-03:00"
+  },
+  {
+    "prueba": "P08_validaciones_bloquean_antes_de_enviar",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 3.5,
+    "motivo": "",
+    "hora": "2026-12-08T22:23:29-03:00"
+  },
+  {
+    "prueba": "P08_validaciones_bloquean_antes_de_enviar",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 4.8,
+    "motivo": "",
+    "hora": "2026-12-08T22:23:35-03:00"
+  },
+  {
+    "prueba": "P09_reintento_no_duplica_pedido",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 7.3,
+    "motivo": "",
+    "hora": "2026-12-08T22:23:43-03:00"
+  },
+  {
+    "prueba": "P09_reintento_no_duplica_pedido",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 9.0,
+    "motivo": "",
+    "hora": "2026-12-08T22:23:52-03:00"
+  },
+  {
+    "prueba": "P10_pago_rechazado_anula_y_libera_stock",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 8.6,
+    "motivo": "",
+    "hora": "2026-12-08T22:24:02-03:00"
+  },
+  {
+    "prueba": "P10_pago_rechazado_anula_y_libera_stock",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 10.0,
+    "motivo": "",
+    "hora": "2026-12-08T22:24:12-03:00"
+  },
+  {
+    "prueba": "P11_mis_pedidos_agrega_orders_e_inventory",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 5.6,
+    "motivo": "",
+    "hora": "2026-12-08T22:24:19-03:00"
+  },
+  {
+    "prueba": "P11_mis_pedidos_agrega_orders_e_inventory",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 5.9,
+    "motivo": "",
+    "hora": "2026-12-08T22:24:25-03:00"
+  },
+  {
+    "prueba": "P12_pedido_ajeno_se_deniega_sin_revelar_datos",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 7.6,
+    "motivo": "",
+    "hora": "2026-12-08T22:24:33-03:00"
+  },
+  {
+    "prueba": "P12_pedido_ajeno_se_deniega_sin_revelar_datos",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 8.4,
+    "motivo": "",
+    "hora": "2026-12-08T22:24:42-03:00"
+  },
+  {
+    "prueba": "P13_sesion_vencida_pide_ingresar_de_nuevo",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 7.7,
+    "motivo": "",
+    "hora": "2026-12-08T22:24:51-03:00"
+  },
+  {
+    "prueba": "P13_sesion_vencida_pide_ingresar_de_nuevo",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 8.1,
+    "motivo": "",
+    "hora": "2026-12-08T22:24:59-03:00"
+  },
+  {
+    "prueba": "P14_sin_sesion_no_se_puede_comprar",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 1.6,
+    "motivo": "",
+    "hora": "2026-12-08T22:25:02-03:00"
+  },
+  {
+    "prueba": "P14_sin_sesion_no_se_puede_comprar",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 2.0,
+    "motivo": "",
+    "hora": "2026-12-08T22:25:04-03:00"
+  },
+  {
+    "prueba": "P15_rol_sin_permiso",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 6.5,
+    "motivo": "",
+    "hora": "2026-12-08T22:25:11-03:00"
+  },
+  {
+    "prueba": "P15_rol_sin_permiso",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 7.3,
+    "motivo": "",
+    "hora": "2026-12-08T22:25:19-03:00"
+  },
+  {
+    "prueba": "P16_cerrar_sesion_revoca_el_token",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 4.4,
+    "motivo": "",
+    "hora": "2026-12-08T22:25:24-03:00"
+  },
+  {
+    "prueba": "P16_cerrar_sesion_revoca_el_token",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 6.2,
+    "motivo": "",
+    "hora": "2026-12-08T22:25:31-03:00"
+  },
+  {
+    "prueba": "P17_operador_ve_ventas_y_despacha",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 10.5,
+    "motivo": "",
+    "hora": "2026-12-08T22:25:42-03:00"
+  },
+  {
+    "prueba": "P17_operador_ve_ventas_y_despacha",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 11.3,
+    "motivo": "",
+    "hora": "2026-12-08T22:25:54-03:00"
+  },
+  {
+    "prueba": "P18_graphql_limites_y_permisos",
+    "vista": "api",
+    "resultado": "aprobada",
+    "duracion_s": 2.3,
+    "motivo": "",
+    "hora": "2026-12-08T22:25:57-03:00"
+  },
+  {
+    "prueba": "P21_cliente_anula_su_pedido_y_se_libera_stock",
+    "vista": "escritorio",
+    "resultado": "aprobada",
+    "duracion_s": 8.4,
+    "motivo": "",
+    "hora": "2026-12-08T22:26:06-03:00"
+  },
+  {
+    "prueba": "P21_cliente_anula_su_pedido_y_se_libera_stock",
+    "vista": "movil",
+    "resultado": "aprobada",
+    "duracion_s": 9.3,
+    "motivo": "",
+    "hora": "2026-12-08T22:26:16-03:00"
+  }
+]

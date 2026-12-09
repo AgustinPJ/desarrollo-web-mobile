@@ -1,0 +1,55 @@
+{
+  "prueba": "P21_cliente_anula_su_pedido_y_se_libera_stock",
+  "vista": "escritorio",
+  "inicio": "2026-12-08T22:25:58-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "Al crear el pedido el stock baja en 3",
+      "fuente": "MongoDB",
+      "esperado": 11,
+      "observado": 11,
+      "cumple": true
+    },
+    {
+      "descripcion": "Pedido anulado por el cliente, sin borrarse, y stock devuelto",
+      "fuente": "MongoDB",
+      "esperado": {
+        "estado": "anulado",
+        "por": "cliente",
+        "stock": 14
+      },
+      "observado": {
+        "estado": "anulado",
+        "por": "cliente",
+        "stock": 14
+      },
+      "cumple": true
+    },
+    {
+      "descripcion": "La interfaz confirma la anulación",
+      "fuente": "pantalla",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fin": "2026-12-08T22:26:06-03:00",
+  "correlation_ids": [
+    "199e7714-e4be-4b02-aa87-056ae9a5a28b",
+    "4374722b-0027-43fb-9cee-a9b47e67b7c6",
+    "50edc259-1852-47e5-ad57-0aa372cb4f9b",
+    "593526d5-e8dc-41e3-98a6-f782fb43c2b5",
+    "7954fed9-d2b4-4d92-ad5e-919540fed900",
+    "90a75bb7-c224-49c2-9678-8cdd0afd2c19",
+    "a477c709-d340-4629-8e18-051150866189",
+    "a803a389-526f-4d10-bf40-41982ed4568d",
+    "ded20bd7-9060-45d2-b032-ec37e1e19ff6",
+    "e540a355-fcda-4182-9295-917afa72abf0",
+    "f3fc051e-b665-41d3-a832-d06fc5c13da8",
+    "f5f679fe-2a47-4974-a6d8-67923c2d2c69"
+  ]
+}

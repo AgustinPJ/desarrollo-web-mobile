@@ -1,0 +1,168 @@
+[
+  {
+    "hora": "2026-12-08T22:20:55-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 503,
+    "correlation_id": "62e99914-d3ba-47a5-a1e9-57c1f5ccb583",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": {
+      "detail": "Servicio no disponible",
+      "correlation_id": "62e99914-d3ba-47a5-a1e9-57c1f5ccb583"
+    }
+  },
+  {
+    "hora": "2026-12-08T22:20:57-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "estado": 200,
+    "correlation_id": "0ef5b06a-93c6-48db-92b5-c243cf184a70",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": {
+      "correo": "carlos.silva@correo.test",
+      "password": "***"
+    },
+    "respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800
+    }
+  },
+  {
+    "hora": "2026-12-08T22:20:57-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/clientes/me",
+    "estado": 200,
+    "correlation_id": "86f4e805-edb7-445e-8aa0-b8f52e7ef092",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": null,
+    "respuesta": {
+      "user_id": "6b18acc4d35c8e479733893a",
+      "nombre": "Carlos Silva",
+      "correo": "carlos.silva@correo.test",
+      "direccion": "Av. Las Parcelas 1234, Talagante",
+      "roles": [
+        "cliente"
+      ]
+    }
+  },
+  {
+    "hora": "2026-12-08T22:20:58-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "c3fd042e-80fe-447e-b231-e8c4a49e34af",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery MisPedidos($limit: Int) {\n  misPedidos(limit: $limit) {\n    total\n    items {\n      id estado total fechaEntrega direccionEntrega creado\n      items { productoId nombre cantidad subtotal producto { nombre formato } }\n    }\n  }\n}",
+      "variables": {
+        "limit": 20
+      }
+    },
+    "respuesta": {
+      "errors": [
+        {
+          "message": "inventory no disponible",
+          "path": [
+            "misPedidos",
+            "items",
+            0,
+            "items",
+            0,
+            "producto"
+          ],
+          "extensions": {
+            "code": "SERVICIO_NO_DISPONIBLE"
+          }
+        }
+      ],
+      "data": {
+        "misPedidos": {
+          "total": 1,
+          "items": [
+            {
+              "id": "6b18acf1dd1a0ea2caec8e01",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:20:49.903000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "hora": "2026-12-08T22:21:06-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 503,
+    "correlation_id": "7a542a06-14e7-4e88-9bcb-a45598e8cbe2",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": {
+      "detail": "Servicio no disponible",
+      "correlation_id": "7a542a06-14e7-4e88-9bcb-a45598e8cbe2"
+    }
+  },
+  {
+    "hora": "2026-12-08T22:21:06-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "0f1106c6-ed9e-4916-bf4c-5f7dbb68e7ef",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery MisPedidos($limit: Int) {\n  misPedidos(limit: $limit) {\n    total\n    items {\n      id estado total fechaEntrega direccionEntrega creado\n      items { productoId nombre cantidad subtotal producto { nombre formato } }\n    }\n  }\n}",
+      "variables": {
+        "limit": 20
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": {
+          "total": 1,
+          "items": [
+            {
+              "id": "6b18acf1dd1a0ea2caec8e01",
+              "estado": "pendiente",
+              "total": 14990,
+              "fechaEntrega": "2026-12-11",
+              "direccionEntrega": "Av. Las Parcelas 1234, Talagante",
+              "creado": "2026-12-09T01:20:49.903000",
+              "items": [
+                {
+                  "productoId": "PARR-01",
+                  "nombre": "Asado de tira Angus",
+                  "cantidad": 1,
+                  "subtotal": 14990,
+                  "producto": {
+                    "nombre": "Asado de tira Angus",
+                    "formato": "1 kg"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+]

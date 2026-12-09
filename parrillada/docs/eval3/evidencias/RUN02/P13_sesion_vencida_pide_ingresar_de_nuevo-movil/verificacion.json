@@ -1,0 +1,59 @@
+{
+  "prueba": "P13_sesion_vencida_pide_ingresar_de_nuevo",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:24:51-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "El gateway respondió 401 a la consulta con sesión vencida",
+      "fuente": "red.json",
+      "esperado": 401,
+      "observado": 401,
+      "cumple": true
+    },
+    {
+      "descripcion": "La interfaz avisa y borra la sesión local",
+      "fuente": "pantalla",
+      "esperado": [
+        true,
+        null
+      ],
+      "observado": [
+        true,
+        null
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "La lista privada quedó vacía (no muestra datos viejos)",
+      "fuente": "pantalla",
+      "esperado": 0,
+      "observado": 0,
+      "cumple": true
+    },
+    {
+      "descripcion": "Tras ingresar de nuevo, Mis pedidos vuelve a cargar",
+      "fuente": "pantalla",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sesiones_vencidas_en_preparacion": 17,
+  "fin": "2026-12-08T22:24:59-03:00",
+  "correlation_ids": [
+    "0a5b0db9-c382-4d85-99dc-9f51dfda93cf",
+    "0cf931b8-eee8-4591-a4ac-59a2629e9388",
+    "17fcd20f-38b1-46a9-9b1d-6a4d137f99a3",
+    "1b229d4d-63f2-4b9b-8622-895c04f01bb3",
+    "5196723c-8334-431f-9f37-cb7122eacac7",
+    "b23e5294-ab09-40ea-ba11-9eb1ae103c4c",
+    "ba40f169-2519-4ba3-8b5b-023815cd662f",
+    "c7402686-7ece-43ae-a5c8-0a28ad72dab6",
+    "f9c4774e-790a-43fc-b494-8a68ce0aaeaf",
+    "feee7b3b-2f95-43af-ae45-0a5e3fb419fd"
+  ]
+}

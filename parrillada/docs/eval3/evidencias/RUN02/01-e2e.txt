@@ -1,0 +1,48 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.5, pluggy-1.7.0 -- C:\xampp\htdocs\desarrollo-web-mobile\desarrollo-web-mobile\.venv\Scripts\python.exe
+rootdir: C:\xampp\htdocs\desarrollo-web-mobile\desarrollo-web-mobile\parrillada\backend
+plugins: anyio-4.15.1
+collecting ... collected 39 items
+
+tests_e2e/test_fallo_inventory.py::test_P03_P04_catalogo_inventory_caido_y_recuperacion[escritorio] PASSED [  2%]
+tests_e2e/test_fallo_inventory.py::test_P03_P04_catalogo_inventory_caido_y_recuperacion[movil] PASSED [  5%]
+tests_e2e/test_fallo_inventory.py::test_P19_mis_pedidos_incompleto_con_inventory_caido[escritorio] PASSED [  7%]
+tests_e2e/test_fallo_inventory.py::test_P19_mis_pedidos_incompleto_con_inventory_caido[movil] PASSED [ 10%]
+tests_e2e/test_fallo_inventory.py::test_P20_pedido_con_inventory_caido_no_se_guarda[escritorio] PASSED [ 12%]
+tests_e2e/test_fallo_inventory.py::test_P20_pedido_con_inventory_caido_no_se_guarda[movil] PASSED [ 15%]
+tests_e2e/test_recorridos.py::test_P01_catalogo_desde_inventory[escritorio] PASSED [ 17%]
+tests_e2e/test_recorridos.py::test_P01_catalogo_desde_inventory[movil] PASSED [ 20%]
+tests_e2e/test_recorridos.py::test_P02_producto_agotado_no_se_puede_pedir[escritorio] PASSED [ 23%]
+tests_e2e/test_recorridos.py::test_P02_producto_agotado_no_se_puede_pedir[movil] PASSED [ 25%]
+tests_e2e/test_recorridos.py::test_P05_registro_compra_y_persistencia[escritorio] PASSED [ 28%]
+tests_e2e/test_recorridos.py::test_P05_registro_compra_y_persistencia[movil] PASSED [ 30%]
+tests_e2e/test_recorridos.py::test_P06_pago_aprobado_por_proveedor[escritorio] PASSED [ 33%]
+tests_e2e/test_recorridos.py::test_P06_pago_aprobado_por_proveedor[movil] PASSED [ 35%]
+tests_e2e/test_recorridos.py::test_P07_stock_insuficiente_rechaza_sin_efectos[escritorio] PASSED [ 38%]
+tests_e2e/test_recorridos.py::test_P07_stock_insuficiente_rechaza_sin_efectos[movil] PASSED [ 41%]
+tests_e2e/test_recorridos.py::test_P08_validaciones_bloquean_antes_de_enviar[escritorio] PASSED [ 43%]
+tests_e2e/test_recorridos.py::test_P08_validaciones_bloquean_antes_de_enviar[movil] PASSED [ 46%]
+tests_e2e/test_recorridos.py::test_P09_reintento_no_duplica_pedido[escritorio] PASSED [ 48%]
+tests_e2e/test_recorridos.py::test_P09_reintento_no_duplica_pedido[movil] PASSED [ 51%]
+tests_e2e/test_recorridos.py::test_P10_pago_rechazado_anula_y_libera_stock[escritorio] PASSED [ 53%]
+tests_e2e/test_recorridos.py::test_P10_pago_rechazado_anula_y_libera_stock[movil] PASSED [ 56%]
+tests_e2e/test_recorridos.py::test_P11_mis_pedidos_agrega_orders_e_inventory[escritorio] PASSED [ 58%]
+tests_e2e/test_recorridos.py::test_P11_mis_pedidos_agrega_orders_e_inventory[movil] PASSED [ 61%]
+tests_e2e/test_recorridos.py::test_P12_pedido_ajeno_se_deniega_sin_revelar_datos[escritorio] PASSED [ 64%]
+tests_e2e/test_recorridos.py::test_P12_pedido_ajeno_se_deniega_sin_revelar_datos[movil] PASSED [ 66%]
+tests_e2e/test_recorridos.py::test_P13_sesion_vencida_pide_ingresar_de_nuevo[escritorio] PASSED [ 69%]
+tests_e2e/test_recorridos.py::test_P13_sesion_vencida_pide_ingresar_de_nuevo[movil] PASSED [ 71%]
+tests_e2e/test_recorridos.py::test_P14_sin_sesion_no_se_puede_comprar[escritorio] PASSED [ 74%]
+tests_e2e/test_recorridos.py::test_P14_sin_sesion_no_se_puede_comprar[movil] PASSED [ 76%]
+tests_e2e/test_recorridos.py::test_P15_rol_sin_permiso[escritorio] PASSED [ 79%]
+tests_e2e/test_recorridos.py::test_P15_rol_sin_permiso[movil] PASSED     [ 82%]
+tests_e2e/test_recorridos.py::test_P16_cerrar_sesion_revoca_el_token[escritorio] PASSED [ 84%]
+tests_e2e/test_recorridos.py::test_P16_cerrar_sesion_revoca_el_token[movil] PASSED [ 87%]
+tests_e2e/test_recorridos.py::test_P17_operador_ve_ventas_y_despacha[escritorio] PASSED [ 89%]
+tests_e2e/test_recorridos.py::test_P17_operador_ve_ventas_y_despacha[movil] PASSED [ 92%]
+tests_e2e/test_recorridos.py::test_P18_graphql_limites_y_permisos[api] PASSED [ 94%]
+tests_e2e/test_recorridos.py::test_P21_cliente_anula_su_pedido_y_se_libera_stock[escritorio] PASSED [ 97%]
+tests_e2e/test_recorridos.py::test_P21_cliente_anula_su_pedido_y_se_libera_stock[movil] PASSED [100%]
+
+- generated xml file: C:\xampp\htdocs\desarrollo-web-mobile\desarrollo-web-mobile\parrillada\docs\eval3\evidencias\RUN02\junit-e2e.xml -
+======================= 39 passed in 363.72s (0:06:03) ========================

@@ -1,0 +1,494 @@
+[
+  {
+    "hora": "2026-12-08T22:25:36-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 200,
+    "correlation_id": "60f0b771-c7f4-40bc-bc53-6915ed63dfc7",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": [
+      {
+        "id": "PACK-01",
+        "nombre": "Pack familiar parrillero",
+        "linea": "Cajas Parrilleras",
+        "formato": "4 personas",
+        "descripcion": "Asado de tira, entraña, longanizas, carbón y sal de mar.",
+        "precio": 34990,
+        "disponible": true
+      },
+      {
+        "id": "PACK-02",
+        "nombre": "Caja quincho",
+        "linea": "Cajas Parrilleras",
+        "formato": "8 personas",
+        "descripcion": "Selección de cortes, longanizas artesanales, choripanes y carbón premium.",
+        "precio": 64990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-01",
+        "nombre": "Asado de tira Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte con hueso y buena infiltración, ideal para cocción lenta a fuego medio.",
+        "precio": 14990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-02",
+        "nombre": "Entraña fina seleccionada",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte jugoso y de cocción rápida, limpio y listo para fuego fuerte.",
+        "precio": 17500,
+        "disponible": true
+      },
+      {
+        "id": "PARR-03",
+        "nombre": "Lomo vetado Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Marmoleo intenso y sabor profundo, para sellar y servir a punto.",
+        "precio": 21990,
+        "disponible": false
+      },
+      {
+        "id": "SMOK-01",
+        "nombre": "Brisket ahumado al vacío",
+        "linea": "Smoked & Ready",
+        "formato": "1,5 kg",
+        "descripcion": "12 horas en leña de roble. Se regenera en 15 minutos.",
+        "precio": 28500,
+        "disponible": true
+      },
+      {
+        "id": "SMOK-02",
+        "nombre": "Costillar BBQ maple",
+        "linea": "Smoked & Ready",
+        "formato": "1,2 kg",
+        "descripcion": "Costillar de cerdo ahumado con glaseado de maple y especias.",
+        "precio": 19990,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "hora": "2026-12-08T22:25:37-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "estado": 200,
+    "correlation_id": "edf446a4-75ac-45b6-831d-831908c1995e",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": {
+      "correo": "operador@tiendadelfuego.cl",
+      "password": "***"
+    },
+    "respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800
+    }
+  },
+  {
+    "hora": "2026-12-08T22:25:37-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/clientes/me",
+    "estado": 200,
+    "correlation_id": "0ca25088-89c4-4816-b7a2-dc6bca232e12",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": null,
+    "respuesta": {
+      "user_id": "6b18acc4d35c8e4797338938",
+      "nombre": "Operador Tienda",
+      "correo": "operador@tiendadelfuego.cl",
+      "direccion": "Bodega central 100",
+      "roles": [
+        "operador"
+      ]
+    }
+  },
+  {
+    "hora": "2026-12-08T22:25:38-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/productos",
+    "estado": 200,
+    "correlation_id": "ba1af75c-a307-4c45-b5cf-d23539c978ca",
+    "idempotency_key": null,
+    "con_sesion": false,
+    "solicitud": null,
+    "respuesta": [
+      {
+        "id": "PACK-01",
+        "nombre": "Pack familiar parrillero",
+        "linea": "Cajas Parrilleras",
+        "formato": "4 personas",
+        "descripcion": "Asado de tira, entraña, longanizas, carbón y sal de mar.",
+        "precio": 34990,
+        "disponible": true
+      },
+      {
+        "id": "PACK-02",
+        "nombre": "Caja quincho",
+        "linea": "Cajas Parrilleras",
+        "formato": "8 personas",
+        "descripcion": "Selección de cortes, longanizas artesanales, choripanes y carbón premium.",
+        "precio": 64990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-01",
+        "nombre": "Asado de tira Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte con hueso y buena infiltración, ideal para cocción lenta a fuego medio.",
+        "precio": 14990,
+        "disponible": true
+      },
+      {
+        "id": "PARR-02",
+        "nombre": "Entraña fina seleccionada",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Corte jugoso y de cocción rápida, limpio y listo para fuego fuerte.",
+        "precio": 17500,
+        "disponible": true
+      },
+      {
+        "id": "PARR-03",
+        "nombre": "Lomo vetado Angus",
+        "linea": "Parrilla Directa",
+        "formato": "1 kg",
+        "descripcion": "Marmoleo intenso y sabor profundo, para sellar y servir a punto.",
+        "precio": 21990,
+        "disponible": false
+      },
+      {
+        "id": "SMOK-01",
+        "nombre": "Brisket ahumado al vacío",
+        "linea": "Smoked & Ready",
+        "formato": "1,5 kg",
+        "descripcion": "12 horas en leña de roble. Se regenera en 15 minutos.",
+        "precio": 28500,
+        "disponible": true
+      },
+      {
+        "id": "SMOK-02",
+        "nombre": "Costillar BBQ maple",
+        "linea": "Smoked & Ready",
+        "formato": "1,2 kg",
+        "descripcion": "Costillar de cerdo ahumado con glaseado de maple y especias.",
+        "precio": 19990,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "hora": "2026-12-08T22:25:39-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "b1f3d4a9-e841-4a89-a23f-57d4f79b2f95",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery MisPedidos($limit: Int) {\n  misPedidos(limit: $limit) {\n    total\n    items {\n      id estado total fechaEntrega direccionEntrega creado\n      items { productoId nombre cantidad subtotal producto { nombre formato } }\n    }\n  }\n}",
+      "variables": {
+        "limit": 20
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": {
+          "total": 0,
+          "items": []
+        }
+      }
+    }
+  },
+  {
+    "hora": "2026-12-08T22:25:39-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "19e36d55-a036-4536-9138-1db7bd7f3c99",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery Analitica($dias: Int) {\n  analitica(dias: $dias) {\n    dias\n    ventasPorDia { fecha pedidos monto }\n    topProductos { productoId unidades monto producto { nombre } }\n  }\n}",
+      "variables": {
+        "dias": 30
+      }
+    },
+    "respuesta": {
+      "data": {
+        "analitica": {
+          "dias": 30,
+          "ventasPorDia": [
+            {
+              "fecha": "2026-12-09",
+              "pedidos": 3,
+              "monto": 49970
+            }
+          ],
+          "topProductos": [
+            {
+              "productoId": "PARR-01",
+              "unidades": 2,
+              "monto": 29980,
+              "producto": {
+                "nombre": "Asado de tira Angus"
+              }
+            },
+            {
+              "productoId": "SMOK-02",
+              "unidades": 1,
+              "monto": 19990,
+              "producto": {
+                "nombre": "Costillar BBQ maple"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "hora": "2026-12-08T22:25:39-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/pedidos?estado=pagado",
+    "estado": 200,
+    "correlation_id": "b5715cde-22b9-451a-8585-6911030c0f21",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "6b18ae0ddd1a0ea2caec8e15",
+          "user_id": "6b18acc4d35c8e479733893a",
+          "items": [
+            {
+              "producto_id": "SMOK-02",
+              "nombre": "Costillar BBQ maple",
+              "cantidad": 1,
+              "precio_unitario": 19990,
+              "subtotal": 19990
+            }
+          ],
+          "total": 19990,
+          "direccion_entrega": "Av. Las Parcelas 1234, Talagante",
+          "fecha_entrega": "2026-12-11",
+          "estado": "pagado",
+          "historial": [
+            {
+              "estado": "pendiente",
+              "fecha": "2026-12-09T01:25:33.481927+00:00",
+              "por": "cliente",
+              "motivo": null,
+              "correlation_id": "6a54ee0d-600f-4e44-a1bc-97e0a2f29bb4"
+            },
+            {
+              "estado": "pagado",
+              "fecha": "2026-12-09T01:25:35.400160+00:00",
+              "por": "payments",
+              "motivo": "pago aprobado",
+              "correlation_id": "proveedor-3a531bb9ab68"
+            }
+          ],
+          "creado": "2026-12-09T01:25:33.481000"
+        },
+        {
+          "id": "6b18ad77dd1a0ea2caec8e0a",
+          "user_id": "6b18acc4d35c8e479733893a",
+          "items": [
+            {
+              "producto_id": "PARR-01",
+              "nombre": "Asado de tira Angus",
+              "cantidad": 1,
+              "precio_unitario": 14990,
+              "subtotal": 14990
+            }
+          ],
+          "total": 14990,
+          "direccion_entrega": "Av. Las Parcelas 1234, Talagante",
+          "fecha_entrega": "2026-12-11",
+          "estado": "pagado",
+          "historial": [
+            {
+              "estado": "pendiente",
+              "fecha": "2026-12-09T01:23:03.800021+00:00",
+              "por": "cliente",
+              "motivo": null,
+              "correlation_id": "220e095a-c384-4c35-9270-527ea3759dcc"
+            },
+            {
+              "estado": "pagado",
+              "fecha": "2026-12-09T01:23:06.976876+00:00",
+              "por": "payments",
+              "motivo": "pago aprobado",
+              "correlation_id": "proveedor-00600338f74e"
+            }
+          ],
+          "creado": "2026-12-09T01:23:03.800000"
+        },
+        {
+          "id": "6b18ad6cdd1a0ea2caec8e09",
+          "user_id": "6b18acc4d35c8e479733893a",
+          "items": [
+            {
+              "producto_id": "PARR-01",
+              "nombre": "Asado de tira Angus",
+              "cantidad": 1,
+              "precio_unitario": 14990,
+              "subtotal": 14990
+            }
+          ],
+          "total": 14990,
+          "direccion_entrega": "Av. Las Parcelas 1234, Talagante",
+          "fecha_entrega": "2026-12-11",
+          "estado": "pagado",
+          "historial": [
+            {
+              "estado": "pendiente",
+              "fecha": "2026-12-09T01:22:52.315497+00:00",
+              "por": "cliente",
+              "motivo": null,
+              "correlation_id": "952f809d-814d-4cd6-839e-d033eac67121"
+            },
+            {
+              "estado": "pagado",
+              "fecha": "2026-12-09T01:22:56.076013+00:00",
+              "por": "payments",
+              "motivo": "pago aprobado",
+              "correlation_id": "proveedor-52a1c7fe017c"
+            }
+          ],
+          "creado": "2026-12-09T01:22:52.315000"
+        }
+      ],
+      "total": 3,
+      "skip": 0,
+      "limit": 20
+    }
+  },
+  {
+    "hora": "2026-12-08T22:25:40-03:00",
+    "metodo": "GET",
+    "url": "/api/v1/pedidos?estado=en_despacho",
+    "estado": 200,
+    "correlation_id": "6c721cdb-7a19-4732-986d-9f3533f8f451",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": null,
+    "respuesta": {
+      "items": [],
+      "total": 0,
+      "skip": 0,
+      "limit": 20
+    }
+  },
+  {
+    "hora": "2026-12-08T22:25:41-03:00",
+    "metodo": "PATCH",
+    "url": "/api/v1/pedidos/6b18ae0ddd1a0ea2caec8e15/estado",
+    "estado": 200,
+    "correlation_id": "ff3b83e3-b1f1-4021-ad06-9a2376d9c9db",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "estado": "en_despacho"
+    },
+    "respuesta": {
+      "id": "6b18ae0ddd1a0ea2caec8e15",
+      "user_id": "6b18acc4d35c8e479733893a",
+      "items": [
+        {
+          "producto_id": "SMOK-02",
+          "nombre": "Costillar BBQ maple",
+          "cantidad": 1,
+          "precio_unitario": 19990,
+          "subtotal": 19990
+        }
+      ],
+      "total": 19990,
+      "direccion_entrega": "Av. Las Parcelas 1234, Talagante",
+      "fecha_entrega": "2026-12-11",
+      "estado": "en_despacho",
+      "historial": [
+        {
+          "estado": "pendiente",
+          "fecha": "2026-12-09T01:25:33.481927+00:00",
+          "por": "cliente",
+          "motivo": null,
+          "correlation_id": "6a54ee0d-600f-4e44-a1bc-97e0a2f29bb4"
+        },
+        {
+          "estado": "pagado",
+          "fecha": "2026-12-09T01:25:35.400160+00:00",
+          "por": "payments",
+          "motivo": "pago aprobado",
+          "correlation_id": "proveedor-3a531bb9ab68"
+        },
+        {
+          "estado": "en_despacho",
+          "fecha": "2026-12-09T01:25:41.004602+00:00",
+          "por": "operador",
+          "motivo": null,
+          "correlation_id": "ff3b83e3-b1f1-4021-ad06-9a2376d9c9db"
+        }
+      ],
+      "creado": "2026-12-09T01:25:33.481000"
+    }
+  },
+  {
+    "hora": "2026-12-08T22:25:41-03:00",
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "estado": 200,
+    "correlation_id": "d8665dce-9f43-493d-8539-7f44c362abab",
+    "idempotency_key": null,
+    "con_sesion": true,
+    "solicitud": {
+      "query": "\nquery Analitica($dias: Int) {\n  analitica(dias: $dias) {\n    dias\n    ventasPorDia { fecha pedidos monto }\n    topProductos { productoId unidades monto producto { nombre } }\n  }\n}",
+      "variables": {
+        "dias": 30
+      }
+    },
+    "respuesta": {
+      "data": {
+        "analitica": {
+          "dias": 30,
+          "ventasPorDia": [
+            {
+              "fecha": "2026-12-09",
+              "pedidos": 3,
+              "monto": 49970
+            }
+          ],
+          "topProductos": [
+            {
+              "productoId": "PARR-01",
+              "unidades": 2,
+              "monto": 29980,
+              "producto": {
+                "nombre": "Asado de tira Angus"
+              }
+            },
+            {
+              "productoId": "SMOK-02",
+              "unidades": 1,
+              "monto": 19990,
+              "producto": {
+                "nombre": "Costillar BBQ maple"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "prueba": "P14_sin_sesion_no_se_puede_comprar",
+  "vista": "escritorio",
+  "inicio": "2026-12-08T22:25:00-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "Sin sesión la interfaz pide ingresar y no envía el pedido",
+      "fuente": "red.json",
+      "esperado": 0,
+      "observado": 0,
+      "cumple": true
+    },
+    {
+      "descripcion": "El backend rechaza sin token pedidos y GraphQL (control directo)",
+      "fuente": "API",
+      "esperado": [
+        401,
+        401
+      ],
+      "observado": [
+        401,
+        401
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "Mis pedidos no se muestra sin sesión",
+      "fuente": "pantalla",
+      "esperado": false,
+      "observado": false,
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fin": "2026-12-08T22:25:02-03:00",
+  "correlation_ids": [
+    "5ea45df8-b8d7-414d-af0e-bdd55f80e483"
+  ]
+}

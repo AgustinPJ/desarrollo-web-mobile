@@ -1,0 +1,16 @@
+[auth] 2026-12-08 22:25:55,872 INFO auth cid=7c836e50-8208-4d70-9caa-1391374940a0 llamador=gateway POST /introspect -> 200 1ms
+[orders] 2026-12-08 22:25:56,132 INFO orders cid=7c836e50-8208-4d70-9caa-1391374940a0 llamador=graphql GET /orders -> 200 7ms
+[inventory] 2026-12-08 22:25:56,142 INFO inventory cid=7c836e50-8208-4d70-9caa-1391374940a0 llamador=graphql GET /productos -> 200 1ms
+[graphql] 2026-12-08 22:25:56,145 INFO graphql cid=7c836e50-8208-4d70-9caa-1391374940a0 llamador=gateway POST /graphql -> 200 38ms
+[gateway] 2026-12-08 22:25:56,148 INFO gateway cid=7c836e50-8208-4d70-9caa-1391374940a0 ip=127.0.0.1 POST /api/v1/graphql -> 200 495ms user=6b18acc4d35c8e479733893a
+[auth] 2026-12-08 22:25:56,375 INFO auth cid=23666099-d99c-49c2-a32a-a234ca80d23b llamador=gateway POST /introspect -> 200 2ms
+[graphql] 2026-12-08 22:25:56,601 INFO graphql cid=23666099-d99c-49c2-a32a-a234ca80d23b llamador=gateway POST /graphql -> 400 3ms
+[gateway] 2026-12-08 22:25:56,604 INFO gateway cid=23666099-d99c-49c2-a32a-a234ca80d23b ip=127.0.0.1 POST /api/v1/graphql -> 400 452ms user=6b18acc4d35c8e479733893a
+[auth] 2026-12-08 22:25:56,791 INFO auth cid=b16b438f-eec0-44c2-83c6-1ac880f65e6c llamador=gateway POST /introspect -> 200 3ms
+[graphql] 2026-12-08 22:25:57,032 INFO graphql cid=b16b438f-eec0-44c2-83c6-1ac880f65e6c llamador=gateway POST /graphql -> 200 2ms
+[gateway] 2026-12-08 22:25:57,035 INFO gateway cid=b16b438f-eec0-44c2-83c6-1ac880f65e6c ip=127.0.0.1 POST /api/v1/graphql -> 200 428ms user=6b18acc4d35c8e479733893a
+[auth] 2026-12-08 22:25:57,252 INFO auth cid=4adb15db-3cde-4259-a3c9-3af4e3d23978 llamador=gateway POST /introspect -> 200 1ms
+[orders] 2026-12-08 22:25:57,512 INFO orders cid=4adb15db-3cde-4259-a3c9-3af4e3d23978 llamador=graphql GET /orders -> 200 5ms
+[inventory] 2026-12-08 22:25:57,525 INFO inventory cid=4adb15db-3cde-4259-a3c9-3af4e3d23978 llamador=graphql GET /productos -> 200 2ms
+[graphql] 2026-12-08 22:25:57,529 INFO graphql cid=4adb15db-3cde-4259-a3c9-3af4e3d23978 llamador=gateway POST /graphql -> 200 39ms
+[gateway] 2026-12-08 22:25:57,531 INFO gateway cid=4adb15db-3cde-4259-a3c9-3af4e3d23978 ip=127.0.0.1 POST /api/v1/graphql -> 200 494ms user=6b18acc4d35c8e479733893a

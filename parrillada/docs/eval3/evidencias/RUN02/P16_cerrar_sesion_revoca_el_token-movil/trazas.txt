@@ -1,0 +1,17 @@
+[inventory] 2026-12-08 22:25:26,100 INFO inventory cid=b0e102ac-7e5d-417c-ba4b-643aabd706b0 llamador=gateway GET /productos -> 200 4ms
+[gateway] 2026-12-08 22:25:26,104 INFO gateway cid=b0e102ac-7e5d-417c-ba4b-643aabd706b0 ip=127.0.0.1 GET /api/v1/productos -> 200 211ms user=-
+[auth] 2026-12-08 22:25:28,325 INFO auth cid=ca5e5b55-6672-42ca-af21-2ef97b5cb001 llamador=gateway POST /login -> 200 257ms
+[gateway] 2026-12-08 22:25:28,329 INFO gateway cid=ca5e5b55-6672-42ca-af21-2ef97b5cb001 ip=127.0.0.1 POST /api/v1/auth/login -> 200 477ms user=-
+[auth] 2026-12-08 22:25:28,575 INFO auth cid=52a0d4ca-8880-4405-8a30-b74c384a6a19 llamador=gateway POST /introspect -> 200 5ms
+[clients] 2026-12-08 22:25:28,811 INFO clients cid=52a0d4ca-8880-4405-8a30-b74c384a6a19 llamador=gateway GET /clientes/me -> 200 1ms
+[gateway] 2026-12-08 22:25:28,816 INFO gateway cid=52a0d4ca-8880-4405-8a30-b74c384a6a19 ip=127.0.0.1 GET /api/v1/clientes/me -> 200 482ms user=6b18acc4d35c8e479733893c
+[inventory] 2026-12-08 22:25:29,102 INFO inventory cid=f372e0f4-5574-4a4c-9192-5e51bff2ab33 llamador=gateway GET /productos -> 200 2ms
+[gateway] 2026-12-08 22:25:29,351 INFO gateway cid=f372e0f4-5574-4a4c-9192-5e51bff2ab33 ip=127.0.0.1 GET /api/v1/productos -> 200 530ms user=-
+[auth] 2026-12-08 22:25:29,356 INFO auth cid=1f870369-bb95-49ae-9b20-844d20ef9235 llamador=gateway POST /introspect -> 200 2ms
+[orders] 2026-12-08 22:25:29,608 INFO orders cid=1f870369-bb95-49ae-9b20-844d20ef9235 llamador=graphql GET /orders -> 200 7ms
+[inventory] 2026-12-08 22:25:29,615 INFO inventory cid=1f870369-bb95-49ae-9b20-844d20ef9235 llamador=graphql GET /productos -> 200 1ms
+[graphql] 2026-12-08 22:25:29,617 INFO graphql cid=1f870369-bb95-49ae-9b20-844d20ef9235 llamador=gateway POST /graphql -> 200 18ms
+[gateway] 2026-12-08 22:25:29,622 INFO gateway cid=1f870369-bb95-49ae-9b20-844d20ef9235 ip=127.0.0.1 POST /api/v1/graphql -> 200 514ms user=6b18acc4d35c8e479733893c
+[auth] 2026-12-08 22:25:30,383 INFO auth cid=250097c3-4d3c-4863-89ce-fa4ad97ec63d llamador=gateway POST /introspect -> 200 2ms
+[auth] 2026-12-08 22:25:30,641 INFO auth cid=250097c3-4d3c-4863-89ce-fa4ad97ec63d llamador=gateway POST /logout -> 200 5ms
+[gateway] 2026-12-08 22:25:30,645 INFO gateway cid=250097c3-4d3c-4863-89ce-fa4ad97ec63d ip=127.0.0.1 POST /api/v1/auth/logout -> 200 482ms user=6b18acc4d35c8e479733893c

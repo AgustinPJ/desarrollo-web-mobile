@@ -1,0 +1,35 @@
+{
+  "prueba": "P02_producto_agotado_no_se_puede_pedir",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:22:18-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "PARR-03 tiene stock 0 en inventory_db",
+      "fuente": "MongoDB",
+      "esperado": 0,
+      "observado": 0,
+      "cumple": true
+    },
+    {
+      "descripcion": "Botón 'Agotado' deshabilitado y opción del selector deshabilitada",
+      "fuente": "pantalla",
+      "esperado": [
+        true,
+        true
+      ],
+      "observado": [
+        true,
+        true
+      ],
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fin": "2026-12-08T22:22:19-03:00",
+  "correlation_ids": [
+    "5a9fac5b-dc27-47fc-9fdf-8eef660a9dcf"
+  ]
+}

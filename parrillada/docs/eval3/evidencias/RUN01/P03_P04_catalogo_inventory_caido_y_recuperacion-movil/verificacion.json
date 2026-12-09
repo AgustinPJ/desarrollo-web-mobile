@@ -1,0 +1,53 @@
+{
+  "prueba": "P03_P04_catalogo_inventory_caido_y_recuperacion",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:01:00-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "P03: la interfaz muestra un error comprensible con Reintentar y referencia",
+      "fuente": "pantalla",
+      "esperado": [
+        true,
+        true,
+        true
+      ],
+      "observado": [
+        true,
+        true,
+        true
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "P03: el gateway responde 503 controlado sin detalles internos",
+      "fuente": "red.json",
+      "esperado": [
+        503,
+        "Servicio no disponible"
+      ],
+      "observado": [
+        503,
+        "Servicio no disponible"
+      ],
+      "cumple": true
+    },
+    {
+      "descripcion": "P04: tras levantar inventory, Reintentar carga los 7 productos sin recargar",
+      "fuente": "pantalla",
+      "esperado": 7,
+      "observado": 7,
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "inventory_detenido": "22:01:03",
+  "inventory_iniciado": "22:01:15",
+  "fin": "2026-12-08T22:01:15-03:00",
+  "correlation_ids": [
+    "930cb252-14ad-490d-8632-301c1ff2acb9",
+    "c36c0e0d-6f2e-4745-b2ea-e719de6a1d7f"
+  ]
+}

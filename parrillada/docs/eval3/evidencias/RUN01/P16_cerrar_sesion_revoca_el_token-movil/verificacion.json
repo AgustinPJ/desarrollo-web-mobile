@@ -1,0 +1,47 @@
+{
+  "prueba": "P16_cerrar_sesion_revoca_el_token",
+  "vista": "movil",
+  "inicio": "2026-12-08T22:06:15-03:00",
+  "comprobaciones": [
+    {
+      "descripcion": "El token anterior ya no sirve en el backend",
+      "fuente": "API",
+      "esperado": 401,
+      "observado": 401,
+      "cumple": true
+    },
+    {
+      "descripcion": "La sesión quedó revocada en auth_db",
+      "fuente": "MongoDB auth_db.sesiones",
+      "esperado": true,
+      "observado": true,
+      "cumple": true
+    },
+    {
+      "descripcion": "La interfaz vuelve al estado sin sesión",
+      "fuente": "pantalla",
+      "esperado": [
+        false,
+        true
+      ],
+      "observado": [
+        false,
+        true
+      ],
+      "cumple": true
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fin": "2026-12-08T22:06:22-03:00",
+  "correlation_ids": [
+    "62fe051f-69da-48eb-be36-10afe9aecd99",
+    "63f95834-8db7-4c92-ba56-46fa82f6a4c4",
+    "d4243e76-abb4-450d-b74e-ab075ad6a947",
+    "f35e433e-ae61-4bdf-bf43-fa801d85cb46",
+    "fb926158-52e8-4171-862d-02aba04b5ab0",
+    "fc5e85f4-564e-4152-9c41-6fdf7e0e6995"
+  ]
+}

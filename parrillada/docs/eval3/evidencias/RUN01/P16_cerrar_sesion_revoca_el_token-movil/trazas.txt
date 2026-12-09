@@ -1,0 +1,17 @@
+[inventory] 2026-12-08 22:06:16,436 INFO inventory cid=d4243e76-abb4-450d-b74e-ab075ad6a947 llamador=gateway GET /productos -> 200 2ms
+[gateway] 2026-12-08 22:06:16,442 INFO gateway cid=d4243e76-abb4-450d-b74e-ab075ad6a947 ip=127.0.0.1 GET /api/v1/productos -> 200 390ms user=-
+[auth] 2026-12-08 22:06:18,713 INFO auth cid=62fe051f-69da-48eb-be36-10afe9aecd99 llamador=gateway POST /login -> 200 295ms
+[gateway] 2026-12-08 22:06:18,719 INFO gateway cid=62fe051f-69da-48eb-be36-10afe9aecd99 ip=127.0.0.1 POST /api/v1/auth/login -> 200 643ms user=-
+[auth] 2026-12-08 22:06:19,078 INFO auth cid=f35e433e-ae61-4bdf-bf43-fa801d85cb46 llamador=gateway POST /introspect -> 200 2ms
+[clients] 2026-12-08 22:06:19,451 INFO clients cid=f35e433e-ae61-4bdf-bf43-fa801d85cb46 llamador=gateway GET /clientes/me -> 200 2ms
+[gateway] 2026-12-08 22:06:19,457 INFO gateway cid=f35e433e-ae61-4bdf-bf43-fa801d85cb46 ip=127.0.0.1 GET /api/v1/clientes/me -> 200 733ms user=6b18a830d35c8e4797338936
+[inventory] 2026-12-08 22:06:19,794 INFO inventory cid=fc5e85f4-564e-4152-9c41-6fdf7e0e6995 llamador=gateway GET /productos -> 200 4ms
+[gateway] 2026-12-08 22:06:20,134 INFO gateway cid=fc5e85f4-564e-4152-9c41-6fdf7e0e6995 ip=127.0.0.1 GET /api/v1/productos -> 200 671ms user=-
+[auth] 2026-12-08 22:06:20,141 INFO auth cid=63f95834-8db7-4c92-ba56-46fa82f6a4c4 llamador=gateway POST /introspect -> 200 2ms
+[orders] 2026-12-08 22:06:20,486 INFO orders cid=63f95834-8db7-4c92-ba56-46fa82f6a4c4 llamador=graphql GET /orders -> 200 4ms
+[inventory] 2026-12-08 22:06:20,491 INFO inventory cid=63f95834-8db7-4c92-ba56-46fa82f6a4c4 llamador=graphql GET /productos -> 200 1ms
+[graphql] 2026-12-08 22:06:20,493 INFO graphql cid=63f95834-8db7-4c92-ba56-46fa82f6a4c4 llamador=gateway POST /graphql -> 200 13ms
+[gateway] 2026-12-08 22:06:20,499 INFO gateway cid=63f95834-8db7-4c92-ba56-46fa82f6a4c4 ip=127.0.0.1 POST /api/v1/graphql -> 200 698ms user=6b18a830d35c8e4797338936
+[auth] 2026-12-08 22:06:21,288 INFO auth cid=fb926158-52e8-4171-862d-02aba04b5ab0 llamador=gateway POST /introspect -> 200 3ms
+[auth] 2026-12-08 22:06:21,657 INFO auth cid=fb926158-52e8-4171-862d-02aba04b5ab0 llamador=gateway POST /logout -> 200 2ms
+[gateway] 2026-12-08 22:06:21,664 INFO gateway cid=fb926158-52e8-4171-862d-02aba04b5ab0 ip=127.0.0.1 POST /api/v1/auth/logout -> 200 721ms user=6b18a830d35c8e4797338936

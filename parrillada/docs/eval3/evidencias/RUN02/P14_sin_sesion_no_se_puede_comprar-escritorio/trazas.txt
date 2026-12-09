@@ -1,0 +1,2 @@
+[inventory] 2026-12-08 22:25:01,225 INFO inventory cid=5ea45df8-b8d7-414d-af0e-bdd55f80e483 llamador=gateway GET /productos -> 200 3ms
+[gateway] 2026-12-08 22:25:01,231 INFO gateway cid=5ea45df8-b8d7-414d-af0e-bdd55f80e483 ip=127.0.0.1 GET /api/v1/productos -> 200 265ms user=-
